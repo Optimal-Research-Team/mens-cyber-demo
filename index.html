@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Men’s Health Assessment · Cyberpunk mode (sample)</title><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-hq+fgZsfe4JVpqpX5Nc2YVLNrqB+voEx1ztEd4MuKLM='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"></head><body><title>Men’s Health Assessment</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Men’s Health Assessment · Cyberpunk mode (sample)</title><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Lumdayp89Hwcthrb010Xz6qUPL+VyxDd8OUtfpfWKzA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"></head><body><title>Men’s Health Assessment</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -5359,6 +5359,9 @@ const CY_MASKS = ["a1c", "alb", "alp", "apob", "ast", "bili", "bladder", "cl", "
        they move with parallax as he turns (warm through the trunk, cool down the legs)
      - his skin is lit: a key light from above left, a cool rim from behind, a specular sheen that picks out the
        sculpted muscle, and the cavity the packer baked per vertex darkening the grooves between muscles
+     - from the hems to the waistband he wears a second skin (tools/cyber-mesh/skin.mjs): his own surface 1.5 mm out,
+       one smooth shape over the groin. It stands in for his skin there in every pass, the thickness included, drawn in
+       the same glass a little matter, with a ribbed waistband and a hairline at each edge. Don't draw him without it.
      - the scan builds him from the head down: a line of light, and under it a band where a grid hugs his surface
        before the glass comes in
      - he stands on a floor of rings, a turntable ring that turns with him, a fine grid and a pool of light, is
@@ -5394,15 +5397,17 @@ window.BODY3D = (function () {
     else idx = Uint32Array.from(new Uint16Array(buf.slice(40 + nv * 10, 40 + nv * 10 + ni * 2)));
     const P = new Float32Array(nv * 3);
     for (let i = 0; i < nv * 3; i++) { const a = i % 3; P[i] = box[a] + (pos[i] / 65535) * (box[a + 3] - box[a]); }
-    /* his boxers (tools/cyber-mesh/boxers.mjs): a 'GAR1' section after the body, laid out as the body is */
-    let gar = null; const g0 = 40 + nv * 10 + ni * 4;
-    if (magic === 'BOD2' && u8.length >= g0 + 40 && String.fromCharCode(u8[g0], u8[g0 + 1], u8[g0 + 2], u8[g0 + 3]) === 'GAR1') {
+    /* his second skin (tools/cyber-mesh/skin.mjs): an 'SKN1' section after the body, laid out as the body is, its head
+       48 bytes, the last two floats the waistband's height and the hems' */
+    let skin = null; const g0 = 40 + nv * 10 + ni * 4;
+    if (magic === 'BOD2' && u8.length >= g0 + 48 && String.fromCharCode(u8[g0], u8[g0 + 1], u8[g0 + 2], u8[g0 + 3]) === 'SKN1') {
       const gv = dv.getUint32(g0 + 4, true), gi = dv.getUint32(g0 + 8, true), gb = Array.from(new Float32Array(buf.slice(g0 + 16, g0 + 40)));
-      const z = new Int32Array(buf.slice(g0 + 40 + gv * 10, g0 + 40 + gv * 10 + gi * 4)), gx = new Uint32Array(gi); let p = 0;
+      const s0 = g0 + 48, z = new Int32Array(buf.slice(s0 + gv * 10, s0 + gv * 10 + gi * 4)), gx = new Uint32Array(gi); let p = 0;
       for (let i = 0; i < gi; i++) { const d = (z[i] >>> 1) ^ -(z[i] & 1); p += d; gx[i] = p; }
-      gar = { nv: gv, ni: gi, box: gb, pos: new Uint16Array(buf.slice(g0 + 40, g0 + 40 + gv * 6)), nrm: new Int8Array(buf.slice(g0 + 40 + gv * 6, g0 + 40 + gv * 10)), idx: gx };
+      skin = { nv: gv, ni: gi, box: gb, band: [dv.getFloat32(g0 + 44, true), dv.getFloat32(g0 + 40, true)],
+        pos: new Uint16Array(buf.slice(s0, s0 + gv * 6)), nrm: new Int8Array(buf.slice(s0 + gv * 6, s0 + gv * 10)), idx: gx };
     }
-    return { nv, ni, box, pos, nrm, idx, P, gar };
+    return { nv, ni, box, pos, nrm, idx, P, skin };
   }));
 
   /* ---------- a small matrix kit (column-major, as GL wants) ---------- */
@@ -5429,8 +5434,16 @@ float h1(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x *
 float n3(vec3 x) { vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(mix(h1(i), h1(i + vec3(1,0,0)), f.x), mix(h1(i + vec3(0,1,0)), h1(i + vec3(1,1,0)), f.x), f.y),
              mix(mix(h1(i + vec3(0,0,1)), h1(i + vec3(1,0,1)), f.x), mix(h1(i + vec3(0,1,1)), h1(i + vec3(1,1,1)), f.x), f.y), f.z); }`;
-  /* the effects the body and his boxers share: the zoom's line running down him, and the dissolve's lines thinning out */
+  /* what his body and his second skin share: where each is drawn, the zoom's line running down him, the dissolve's lines
+     thinning out. uBand: the hems' height, the waistband's, and 0 (no layer), 1 (his body: left out between them, his
+     hands aside) or 2 (the layer: drawn only there) */
   const FX = `
+bool bandOut(vec3 p, vec3 b) {
+  if (b.z < 0.5) return false;
+  bool inb = p.y > b.x && p.y < b.y && abs(p.x) < 0.22;
+  return b.z < 1.5 ? inb : !inb;
+}
+float aa(float d, float w) { float f = fwidth(d) * 1.2; return 1.0 - smoothstep(w, w + f, abs(d)); }
 vec3 zoomScan(float y, float zs, float za, vec3 rim, vec3 hi) {
   if (za <= 0.0) return vec3(0.0);
   float d = y - zs;
@@ -5465,14 +5478,15 @@ void main() {
 }`;
   /* thickness: back faces add their depth, front faces take theirs away */
   const TFS = `#version 300 es
-precision highp float; in vec3 vP; in vec3 vN; in vec3 vW; in float vCav; in float vD; uniform vec3 uCam; out vec4 o;
-void main() { o = vec4(dot(vN, uCam - vW) > 0.0 ? -vD : vD, 0.0, 0.0, 1.0); }`;
+precision highp float; in vec3 vP; in vec3 vN; in vec3 vW; in float vCav; in float vD; uniform vec3 uCam, uBand; out vec4 o;
+${FX}
+void main() { if (bandOut(vP, uBand)) discard; o = vec4(dot(vN, uCam - vW) > 0.0 ? -vD : vD, 0.0, 0.0, 1.0); }`;
   const BFS = `#version 300 es
 precision highp float;
 in vec3 vP; in vec3 vN; in vec3 vW; in float vCav; in float vD;
 uniform vec3 uCam, uRim, uCore, uLegs, uHi, uFocus, uLine;
-uniform float uScan, uFocusR, uFocusAmt, uWhole, uGain, uT, uMirror, uSteps, uThickOn, uGhost, uTrail, uCut, uZScan, uZAmt, uDis;
-uniform vec2 uCutY;
+uniform float uScan, uFocusR, uFocusAmt, uWhole, uGain, uT, uMirror, uSteps, uThickOn, uGhost, uTrail, uZScan, uZAmt, uDis;
+uniform vec3 uBand;
 uniform mat4 uM; uniform sampler2D uThick; uniform vec2 uRes;
 out vec4 o;
 ${NOISE}
@@ -5487,9 +5501,10 @@ float fill(vec3 p) {
 void main() {
   float edge = vP.y - uScan;
   if (edge < 0.0) discard;
-  /* where his boxers are, in the passes the boxers do not cover by depth (his reflection, the trail of a turn) */
-  if (uCut > 0.5 && vP.y > uCutY.x && vP.y < uCutY.y && abs(vP.x) < 0.235) discard;
+  /* his second skin stands in for his skin from the hems to the waistband, in every pass */
+  if (bandOut(vP, uBand)) discard;
   if (uDis > 0.0 && dissolveCut(vP.y, uDis)) discard;
+  float skin = step(1.5, uBand.z);
   vec3 N = normalize(vN), V = normalize(uCam - vW);
   float nv = dot(N, V);
   /* a trail as he is turned: his outline only, faint, where he stood a moment before */
@@ -5511,11 +5526,13 @@ void main() {
   float L = min(th, 0.34), acc = 0.0; int n = int(uSteps);
   for (int i = 0; i < 10; i++) { if (i >= n) break; float k = (float(i) + 0.5) / float(n); acc += fill(vP + rd * L * k) * (1.0 - 0.55 * k); }
   acc /= max(1.0, float(n));
+  /* the layer: a fine knit over him, so a little less of what is inside shows through it */
+  acc *= 1.0 - 0.3 * skin;
   vec3 vol = core * (0.025 + dens * 0.13 + acc * (0.07 + dens * 0.5)) * (1.0 - groove * 0.45) * (0.42 + 0.58 * (1.0 - ndv * ndv));
   /* his skin: a key light above left, a cool rim behind, a sheen on the forms */
   vec3 Lk = normalize(vec3(-0.55, 0.85, 0.55)), Hk = normalize(Lk + V);
   float key = max(dot(N, Lk), 0.0);
-  float spec = pow(max(dot(N, Hk), 0.0), 34.0) * (0.45 + 0.55 * ridge) * (1.0 - groove);
+  float spec = pow(max(dot(N, Hk), 0.0), 34.0) * (0.45 + 0.55 * ridge) * (1.0 - groove) * (1.0 - 0.4 * skin);
   vec3 Lr = normalize(vec3(0.75, 0.25, -0.85));
   float back = pow(max(dot(N, Lr), 0.0), 1.6) * (0.35 + fres);
   vec3 surf = uRim * (fres * 0.9 + back * 0.5 + key * ndv * 0.07 * (1.0 - groove * 0.6) + ridge * 0.1) + uHi * spec * 0.5 + core * key * ndv * dens * 0.07;
@@ -5523,6 +5540,14 @@ void main() {
   surf += uLine * (1.0 - smoothstep(0.0, 0.5, vP.y)) * (0.3 + 0.7 * max(-N.y, 0.0)) * (0.06 + 0.25 * fres);
   float lines = 0.9 + 0.1 * step(0.5, fract(vP.y * 200.0));
   vec3 col = (vol + surf) * lines;
+  /* the layer's edges: a ribbed waistband three centimetres deep and a hairline where it ends, a hairline at each hem */
+  if (skin > 0.5) {
+    float top = uBand.y - vP.y, hem = vP.y - uBand.x, wb = 1.0 - smoothstep(0.029, 0.031, top);
+    float ang = atan(vP.z, vP.x), rq = ang * 220.0 / 6.2831853;
+    float rib = mix(0.5, 0.5 + 0.5 * cos(ang * 220.0), 1.0 - smoothstep(0.3, 0.9, fwidth(rq)));
+    col *= 1.0 - 0.08 * wb * (1.0 - rib);
+    col += uRim * (aa(top - 0.0012, 0.0007) * 0.5 + aa(top - 0.03, 0.0005) * 0.22 + aa(hem - 0.0012, 0.0007) * 0.4) * (0.5 + fres);
+  }
   /* the scan: a grid hugging his surface in a band just under the line of light */
   vec3 gq = vP * 42.0, gg = abs(fract(gq) - 0.5), gw = fwidth(gq) * 1.4;
   float grid = 1.0 - min(min(smoothstep(0.0, gw.x, gg.x), smoothstep(0.0, gw.y, gg.y)), smoothstep(0.0, gw.z, gg.z));
@@ -5536,63 +5561,6 @@ void main() {
   col += uRim * 2.4 * (1.0 - smoothstep(0.0, 0.02, edge)) + uHi * 0.9 * (1.0 - smoothstep(0.0, 0.006, edge));
   col += zoomScan(vP.y, uZScan, uZAmt, uRim, uHi) + uRim * uDis * 1.4;
   /* the reflection fades below the floor */
-  if (uMirror > 0.5) col *= 0.2 * exp(vW.y * 4.5);
-  o = vec4(col * uGain, 1.0);
-}`;
-  /* his boxers: an opaque knit, dark, lit by the same key and rim as his skin; a ribbed waistband edged in the bar's red,
-     a stitched hem on each leg, a seam down the front; the scan, a system's contours, the zoom's line and the dissolve as
-     on him */
-  const GFS = `#version 300 es
-precision highp float;
-in vec3 vP; in vec3 vN; in vec3 vW; in float vCav; in float vD;
-uniform vec3 uCam, uRim, uCore, uHi, uFocus, uLine;
-uniform float uScan, uFocusR, uFocusAmt, uWhole, uGain, uMirror, uTrail, uZScan, uZAmt, uDis;
-uniform vec2 uCutY;
-out vec4 o;
-${FX}
-float aa(float d, float w) { float f = fwidth(d) * 1.2; return 1.0 - smoothstep(w, w + f, abs(d)); }
-void main() {
-  float edge = vP.y - uScan;
-  if (edge < 0.0) discard;
-  if (uDis > 0.0 && dissolveCut(vP.y, uDis)) discard;
-  vec3 N = normalize(vN), V = normalize(uCam - vW);
-  float nv = dot(N, V);
-  if (uTrail > 0.0) { float g = pow(1.0 - abs(nv), 4.0); o = vec4(uRim * g * uTrail * uGain, 1.0); return; }
-  if (nv < 0.0) { N = -N; nv = -nv; }
-  float ndv = clamp(nv, 0.0, 1.0), fres = pow(1.0 - ndv, 3.0);
-  float groove = max(vCav, 0.0), ridge = max(-vCav, 0.0);
-  /* uCutY is the boxers' box widened a few millimetres (the body's cut uses it); their own waistband and hems are inside it */
-  float top = (uCutY.y - 0.003) - vP.y, hemY = uCutY.x + 0.004, crotch = hemY + 0.075;
-  float band = 1.0 - smoothstep(0.034, 0.036, top);
-  /* the knit: fine ribs round the waistband, a faint weave elsewhere (both fade before they shimmer) */
-  float ang = atan(vP.z, vP.x);
-  float rib = 0.5 + 0.5 * cos(ang * 260.0); rib = mix(0.5, rib, 1.0 - smoothstep(0.3, 0.9, fwidth(ang * 260.0 / 6.2831853)));
-  vec2 wq = vec2(ang * 0.15 / 6.2831853, vP.y) * 900.0; vec2 wv = abs(fract(wq) - 0.5);
-  float weave = 1.0 - smoothstep(0.3, 0.9, max(fwidth(wq.x), fwidth(wq.y)));
-  float knit = mix(1.0, 0.92 + 0.08 * step(0.25, min(wv.x, wv.y)), weave * (1.0 - band));
-  vec3 albedo = mix(vec3(0.034, 0.038, 0.056), vec3(0.06, 0.064, 0.085), band) * mix(1.0, 0.8 + 0.4 * rib, band) * knit;
-  vec3 Lk = normalize(vec3(-0.55, 0.85, 0.55)), Hk = normalize(Lk + V), Lr = normalize(vec3(0.75, 0.25, -0.85));
-  float key = max(dot(N, Lk), 0.0), back = pow(max(dot(N, Lr), 0.0), 1.6);
-  float spec = pow(max(dot(N, Hk), 0.0), 14.0) * (0.3 + 0.7 * ridge);
-  /* a soft fill from the front keeps the folds between his legs from going black */
-  vec3 col = albedo * (0.9 + 2.8 * key + 0.9 * ndv + 1.6 * max(-N.y, 0.0)) * (1.0 - groove * 0.3) + uRim * (fres * 0.32 + back * fres * 0.4) + uHi * spec * 0.035 * (1.0 - groove);
-  /* the waistband's edges in the bar's red; the hem's stitch line; a seam down the front */
-  col += uLine * (aa(top - 0.0015, 0.0011) * 0.9 + aa(top - 0.0345, 0.0008) * 0.5);
-  float hem = vP.y - hemY;
-  col += uRim * aa(hem - 0.009, 0.0007) * 0.35 * step(0.5, fract(atan(vP.z, vP.x - sign(vP.x) * 0.095) * 30.0));
-  col += uRim * aa(vP.x, 0.0009) * 0.28 * step(0.0, vP.z) * step(crotch + 0.02, vP.y) * (1.0 - band);
-  /* the boot scan, as on him: a grid in a band under the line */
-  vec3 gq = vP * 42.0, gg = abs(fract(gq) - 0.5), gw = fwidth(gq) * 1.4;
-  float grid = 1.0 - min(min(smoothstep(0.0, gw.x, gg.x), smoothstep(0.0, gw.y, gg.y)), smoothstep(0.0, gw.z, gg.z));
-  float sb = 1.0 - smoothstep(0.0, 0.16, edge);
-  col = mix(col, uRim * (grid * 1.5 + fres * 0.7), sb * 0.88);
-  float d = distance(vP, uFocus), f = (1.0 - smoothstep(uFocusR * 0.25, uFocusR, d)) * uFocusAmt;
-  float cq = d * 90.0, cw = fwidth(cq) * 1.2, cont = 1.0 - smoothstep(0.0, cw, abs(fract(cq) - 0.5) * 2.0 - (1.0 - cw * 2.0));
-  col += uRim * f * (0.03 + 0.25 * fres + 0.42 * cont) + uHi * f * cont * 0.08;
-  col += uHi * uWhole * (0.03 + 0.2 * fres);
-  col *= 0.9 + 0.1 * step(0.5, fract(vP.y * 200.0));
-  col += uRim * 2.4 * (1.0 - smoothstep(0.0, 0.02, edge)) + uHi * 0.9 * (1.0 - smoothstep(0.0, 0.006, edge));
-  col += zoomScan(vP.y, uZScan, uZAmt, uRim, uHi) + uRim * uDis * 1.2;
   if (uMirror > 0.5) col *= 0.2 * exp(vW.y * 4.5);
   o = vec4(col * uGain, 1.0);
 }`;
@@ -5720,11 +5688,11 @@ void main() {
     let COL = {};
     const setLook = lk => { Object.assign(look, lk || {}); COL = { rim: hex(look.rim), core: hex(look.core), legs: hex(look.legs), hi: hex(look.hi), line: hex(look.line) }; };
     setLook();
-    let B, T, F, L, D, U, C, K, G;
-    try { B = prog(gl, BVS, BFS); G = prog(gl, BVS, GFS); F = prog(gl, FVS, FFS); L = prog(gl, LVS, LFS); K = prog(gl, KVS, KFS);
+    let B, T, F, L, D, U, C, K;
+    try { B = prog(gl, BVS, BFS); F = prog(gl, FVS, FFS); L = prog(gl, LVS, LFS); K = prog(gl, KVS, KFS);
       if (HDR) { T = prog(gl, BVS, TFS); D = prog(gl, QVS, DFS); U = prog(gl, QVS, UFS); C = prog(gl, QVS, CFS); } }
     catch (e) { if (o.onError) setTimeout(() => o.onError(e)); return null; }
-    const vao = gl.createVertexArray(), lvao = gl.createVertexArray(), qvao = gl.createVertexArray(), gvao = gl.createVertexArray();
+    const vao = gl.createVertexArray(), lvao = gl.createVertexArray(), qvao = gl.createVertexArray(), svao = gl.createVertexArray();
     /* a full-screen triangle pair, used by the floor (as a square) and the post passes */
     gl.bindVertexArray(qvao); const qb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, qb);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
@@ -5790,11 +5758,12 @@ void main() {
       const ln = gl.getAttribLocation(B.p, 'aN'); gl.enableVertexAttribArray(ln); gl.vertexAttribPointer(ln, 4, gl.BYTE, true, 0, 0);
       const ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, m.idx, gl.STATIC_DRAW);
       gl.bindVertexArray(null);
-      /* the programs that draw his mesh or his boxers' share one layout */
-      [T, G].forEach(q => { if (q && (gl.getAttribLocation(q.p, 'aQ') !== la || gl.getAttribLocation(q.p, 'aN') !== ln)) {
+      /* the programs that draw his mesh share one layout */
+      [T].forEach(q => { if (q && (gl.getAttribLocation(q.p, 'aQ') !== la || gl.getAttribLocation(q.p, 'aN') !== ln)) {
         gl.bindAttribLocation(q.p, la, 'aQ'); gl.bindAttribLocation(q.p, ln, 'aN'); gl.linkProgram(q.p);
         const n = gl.getProgramParameter(q.p, gl.ACTIVE_UNIFORMS); for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(q.p, i); q.u[a.name] = gl.getUniformLocation(q.p, a.name); } } });
-      if (m.gar) { const g = m.gar; gl.bindVertexArray(gvao);
+      /* his second skin: the same layout in its own buffers */
+      if (m.skin) { const g = m.skin; gl.bindVertexArray(svao);
         const gp = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, gp); gl.bufferData(gl.ARRAY_BUFFER, g.pos, gl.STATIC_DRAW); gl.enableVertexAttribArray(la); gl.vertexAttribPointer(la, 3, gl.UNSIGNED_SHORT, true, 0, 0);
         const gnb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, gnb); gl.bufferData(gl.ARRAY_BUFFER, g.nrm, gl.STATIC_DRAW); gl.enableVertexAttribArray(ln); gl.vertexAttribPointer(ln, 4, gl.BYTE, true, 0, 0);
         const gib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, g.idx, gl.STATIC_DRAW);
@@ -5889,13 +5858,21 @@ void main() {
       const Mb = M4.rotY(S.yaw);
       const steps = SOFT ? 2 : PH ? 4 : 8;
 
+      /* him: his body, then his second skin where it stands in for his skin (each pass leaves out what the other draws) */
+      const skin = mesh.skin, sb = skin ? skin.band : [9, 9];
+      const him = (p, M, mirror) => {
+        bodyUniforms(p, VP, Vw, M, eye, breath, mirror); gl.uniform3f(p.u.uBand, sb[0], sb[1], skin ? 1 : 0);
+        gl.bindVertexArray(vao); gl.drawElements(gl.TRIANGLES, mesh.ni, gl.UNSIGNED_INT, 0);
+        if (!skin) return;
+        bodyUniforms(p, VP, Vw, M, eye, breath, mirror, skin.box); gl.uniform3f(p.u.uBand, sb[0], sb[1], 2);
+        gl.bindVertexArray(svao); gl.drawElements(gl.TRIANGLES, skin.ni, gl.UNSIGNED_INT, 0);
+      };
       /* 1. thickness, at half size */
       if (HDR) {
         gl.bindFramebuffer(gl.FRAMEBUFFER, RT.thickF); gl.viewport(0, 0, RT.tw, RT.th);
         gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
         gl.disable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
-        gl.useProgram(T.p); gl.bindVertexArray(vao); bodyUniforms(T, VP, Vw, Mb, eye, breath, 0); gl.uniform3fv(T.u.uCam, eye);
-        gl.drawElements(gl.TRIANGLES, mesh.ni, gl.UNSIGNED_INT, 0);
+        gl.useProgram(T.p); gl.uniform3fv(T.u.uCam, eye); him(T, Mb, 0);
       }
       /* 2. the scene: floor, reflection, the body, the lines */
       gl.bindFramebuffer(gl.FRAMEBUFFER, HDR ? RT.msF : null); gl.viewport(0, 0, W, H);
@@ -5906,49 +5883,31 @@ void main() {
       gl.drawArrays(gl.TRIANGLES, 0, 6);
       gl.useProgram(K.p); gl.bindVertexArray(kvao); gl.uniformMatrix4fv(K.u.uVP, false, VP); gl.uniform3fv(K.u.uCam, eye);
       gl.uniform3fv(K.u.uRim, COL.rim); gl.uniform3fv(K.u.uCore, COL.core); gl.uniform1f(K.u.uGain, S.gain * fade); gl.drawArrays(gl.TRIANGLES, 0, kCount);
-      const gar = mesh.gar, cutY = gar ? [gar.box[1] - .004, gar.box[4] + .003] : [9, 9];
-      /* the uniforms the body and his boxers share */
-      const common = q => { const u = q.u;
-        gl.uniform3fv(u.uCam, eye); gl.uniform3fv(u.uLine, COL.line); gl.uniform3fv(u.uRim, COL.rim); gl.uniform3fv(u.uCore, COL.core); gl.uniform3fv(u.uHi, COL.hi);
-        gl.uniform3fv(u.uFocus, S.focus); gl.uniform1f(u.uFocusR, S.fR); gl.uniform1f(u.uFocusAmt, S.fAmt); gl.uniform1f(u.uWhole, S.whole);
-        gl.uniform1f(u.uScan, S.scan); gl.uniform1f(u.uGain, S.gain); gl.uniform1f(u.uTrail, 0); gl.uniform2f(u.uCutY, cutY[0], cutY[1]);
-        gl.uniform1f(u.uZScan, S.zsY); gl.uniform1f(u.uZAmt, S.zsAmt); };
-      gl.useProgram(B.p); gl.bindVertexArray(vao);
-      const u = B.u; common(B);
-      gl.uniform3fv(u.uLegs, COL.legs); gl.uniform1f(u.uGhost, 0); gl.uniform1f(u.uCut, 0);
+      /* the uniforms of his every pass */
+      gl.useProgram(B.p);
+      const u = B.u;
+      gl.uniform3fv(u.uCam, eye); gl.uniform3fv(u.uLine, COL.line); gl.uniform3fv(u.uRim, COL.rim); gl.uniform3fv(u.uCore, COL.core); gl.uniform3fv(u.uHi, COL.hi);
+      gl.uniform3fv(u.uFocus, S.focus); gl.uniform1f(u.uFocusR, S.fR); gl.uniform1f(u.uFocusAmt, S.fAmt); gl.uniform1f(u.uWhole, S.whole);
+      gl.uniform1f(u.uScan, S.scan); gl.uniform1f(u.uGain, S.gain); gl.uniform1f(u.uTrail, 0);
+      gl.uniform1f(u.uZScan, S.zsY); gl.uniform1f(u.uZAmt, S.zsAmt);
+      gl.uniform3fv(u.uLegs, COL.legs); gl.uniform1f(u.uGhost, 0);
       gl.uniform1f(u.uT, t); gl.uniform1f(u.uSteps, steps);
-      gl.uniform2f(u.uRes, W, H); gl.uniform1f(u.uThickOn, HDR ? 1 : 0);
+      gl.uniform2f(u.uRes, W, H);
       if (HDR) { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, RT.thickT); gl.uniform1i(u.uThick, 0); }
-      /* his reflection: mirrored, so its winding turns over (his boxers' place left out: they cover it) */
-      bodyUniforms(B, VP, Vw, Mb, eye, breath, 1); gl.uniform1f(u.uThickOn, 0); gl.uniform1f(u.uCut, 1);
-      if (!SOFT) gl.drawElements(gl.TRIANGLES, mesh.ni, gl.UNSIGNED_INT, 0);
+      /* his reflection: mirrored, so its winding turns over */
+      gl.uniform1f(u.uThickOn, 0);
+      if (!SOFT) him(B, Mb, 1);
       /* the trail of a turn, before anything covers it */
       const trails = S.trail > .02 ? (PH ? [[45, .5], [100, .25]] : [[45, .55], [90, .32], [135, .16]]) : [];
-      trails.forEach(([ms, a]) => { bodyUniforms(B, VP, Vw, M4.rotY(yawAt(ms)), eye, breath, 0); gl.uniform1f(u.uTrail, a * S.trail * .7); gl.drawElements(gl.TRIANGLES, mesh.ni, gl.UNSIGNED_INT, 0); });
-      gl.uniform1f(u.uTrail, 0); gl.uniform1f(u.uCut, 0);
+      trails.forEach(([ms, a]) => { gl.uniform1f(u.uTrail, a * S.trail * .7); him(B, M4.rotY(yawAt(ms)), 0); });
+      gl.uniform1f(u.uTrail, 0);
       gl.uniform1f(u.uThickOn, HDR ? 1 : 0);
-      if (gar) {
-        gl.useProgram(G.p); gl.bindVertexArray(gvao); common(G);
-        if (!SOFT) { bodyUniforms(G, VP, Vw, Mb, eye, breath, 1, gar.box); gl.drawElements(gl.TRIANGLES, gar.ni, gl.UNSIGNED_INT, 0); }
-        trails.forEach(([ms, a]) => { bodyUniforms(G, VP, Vw, M4.rotY(yawAt(ms)), eye, breath, 0, gar.box); gl.uniform1f(G.u.uTrail, a * S.trail * .7); gl.drawElements(gl.TRIANGLES, gar.ni, gl.UNSIGNED_INT, 0); });
-        gl.uniform1f(G.u.uTrail, 0);
-        /* his boxers stand in the depth first, so nothing of him behind them is drawn, not even the X-ray of his far side */
-        bodyUniforms(G, VP, Vw, Mb, eye, breath, 0, gar.box);
-        gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LESS); gl.depthMask(true); gl.colorMask(false, false, false, false);
-        gl.drawElements(gl.TRIANGLES, gar.ni, gl.UNSIGNED_INT, 0);
-        gl.colorMask(true, true, true, true); gl.depthMask(false);
-        gl.useProgram(B.p); gl.bindVertexArray(vao);
-      }
-      bodyUniforms(B, VP, Vw, Mb, eye, breath, 0);
-      if (!PH && !SOFT) { gl.uniform1f(u.uGhost, 1); gl.drawElements(gl.TRIANGLES, mesh.ni, gl.UNSIGNED_INT, 0); gl.uniform1f(u.uGhost, 0); }
+      if (!PH && !SOFT) { gl.uniform1f(u.uGhost, 1); him(B, Mb, 0); gl.uniform1f(u.uGhost, 0); }
       /* his nearest surface only: depth first, then the light */
       gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LESS); gl.depthMask(true); gl.colorMask(false, false, false, false);
-      gl.drawElements(gl.TRIANGLES, mesh.ni, gl.UNSIGNED_INT, 0);
+      him(B, Mb, 0);
       gl.colorMask(true, true, true, true); gl.depthFunc(gl.LEQUAL); gl.depthMask(false);
-      gl.drawElements(gl.TRIANGLES, mesh.ni, gl.UNSIGNED_INT, 0);
-      /* his boxers over whatever lies behind them: opaque, not added */
-      if (gar) { gl.useProgram(G.p); gl.bindVertexArray(gvao); bodyUniforms(G, VP, Vw, Mb, eye, breath, 0, gar.box);
-        gl.blendFunc(gl.ONE, gl.ZERO); gl.drawElements(gl.TRIANGLES, gar.ni, gl.UNSIGNED_INT, 0); gl.blendFunc(gl.ONE, gl.ONE); }
+      him(B, Mb, 0);
       /* the rings are hidden where he stands in front of them */
       gl.depthFunc(gl.LEQUAL); gl.depthMask(false);
       gl.useProgram(L.p); gl.bindVertexArray(lvao); gl.uniformMatrix4fv(L.u.uVP, false, VP);
@@ -6022,9 +5981,9 @@ void main() {
       tilt(r) { if (o.still) return; S.tiltTo = Math.max(-.9, Math.min(.9, r || 0)); wake(); },
       /* turning the mode off: he comes apart into lines, then cb */
       dissolve(ms = 520, cb) { if (o.still || !vis || document.hidden || !alive || !mesh) { if (cb) cb(); return; } S.dis = { t0: performance.now(), ms, cb }; wake(); },
-      get garment() { return !!(mesh && mesh.gar); },
+      get garment() { return !!(mesh && mesh.skin); },
       get visible() { return vis; },
-      state() { return { yaw: S.yaw, tilt: S.tilt, trail: S.trail, zs: S.zsAmt, zsY: S.zsY, dis: S.disK, garment: !!(mesh && mesh.gar), cam: S.camName || null, camY: (S.camTo || S.cam).c[1], held, idle: !!S.idle }; },
+      state() { return { yaw: S.yaw, tilt: S.tilt, trail: S.trail, zs: S.zsAmt, zsY: S.zsY, dis: S.disK, garment: !!(mesh && mesh.skin), cam: S.camName || null, camY: (S.camTo || S.cam).c[1], held, idle: !!S.idle }; },
       scan(ms = 1900) { if (o.still) { S.scan = -1; for (const n in anchors) { S.locked.add(n); if (o.onLock) o.onLock(n); } wake(); return; } S.locked.clear(); S.scanFrom = 1.92; S.scan = 1.92; S.scanT0 = performance.now(); S.scanMs = ms; wake(); },
       finish() { wake(); },
       look(lk) { setLook(lk); wake(); },
@@ -6063,8 +6022,8 @@ void main() {
    over a value or a word; a Flat switch in the bar (F) that stands every panel straight; a pulse down a system's wire into
    him; pointing at him names the system under the pointer and a click zooms to it; the cards lean to the pointer.
 
-   Then (Peter: "do everything"; "add boxers to the man so he's not nude"): he wears boxers (tools/cyber-mesh/boxers.mjs, drawn
-   by body3d.js); a section change is one burst of static over the screen, the page jumping under it; a zoom runs a line of
+   Then (Peter: "do everything"; "add boxers to the man so he's not nude"): he wears a second skin from the waist to mid-thigh
+   (tools/cyber-mesh/skin.mjs, drawn by body3d.js; it replaced loose boxers the same day); a section change is one burst of static over the screen, the page jumping under it; a zoom runs a line of
    light down him to the system; a fast turn leaves a faint trail of his outline; a Sound switch (off until turned on; M)
    plays soft sounds made here, no files; on a phone, tilting it turns him (iOS asks first, from a button); turning the mode
    off takes him apart into lines before the screen folds shut. */
@@ -6454,7 +6413,7 @@ function cyMount(still) {
   body = BODY3D.mount(cv, { src: ART.cyber + 'body.txt', anchors: Object.fromEntries(Object.entries(CY_ANCH).filter(([k]) => k === 'core' || sys(k))), still, finish: 0, look: CY_LOOK, frame: frameFor(),
     onFrame: draw, onLock: n => lock(n), onReady: () => boot(), onError: () => fallback() });
   CY.body = body;
-  /* for the QA: what the renderer is doing (his boxers, the zoom's line, the trail, the tilt, the dissolve) */
+  /* for the QA: what the renderer is doing (his second skin, the zoom's line, the trail, the tilt, the dissolve) */
   host.cyState = () => body ? Object.assign(body.state(), { soft: body.soft }) : null;
   if (!body) fallback();
   function fallback() { app.classList.remove('boot'); stage.classList.add('flat-body'); $('.hx-fallback').hidden = false; $$('.grp, .chip').forEach(g => g.classList.add('lit')); if (wireW) wireW.classList.add('lit'); Object.values(wire).forEach(w => w.classList.add('lit')); }
