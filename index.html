@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Men’s Health Assessment · Cyberpunk mode (sample)</title><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Lumdayp89Hwcthrb010Xz6qUPL+VyxDd8OUtfpfWKzA='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"></head><body><title>Men’s Health Assessment</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Men’s Health Assessment · Cyberpunk mode (sample)</title><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-gcUoVNHh/tG9qz5Yl93r0wTDGTL7dYfnCB7sCCoXrH0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"></head><body><title>Men’s Health Assessment</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -5360,7 +5360,7 @@ const CY_MASKS = ["a1c", "alb", "alp", "apob", "ast", "bili", "bladder", "cl", "
      - his skin is lit: a key light from above left, a cool rim from behind, a specular sheen that picks out the
        sculpted muscle, and the cavity the packer baked per vertex darkening the grooves between muscles
      - from the hems to the waistband he wears a second skin (tools/cyber-mesh/skin.mjs): his own surface 1.5 mm out,
-       one smooth shape over the groin. It stands in for his skin there in every pass, the thickness included, drawn in
+       one smooth shape over the groin, its seams cut as shorts are (not level). It stands in for his skin there in every pass, the thickness included, drawn in
        the same glass a little matter, with a ribbed waistband and a hairline at each edge. Don't draw him without it.
      - the scan builds him from the head down: a line of light, and under it a band where a grid hugs his surface
        before the glass comes in
@@ -5397,14 +5397,15 @@ window.BODY3D = (function () {
     else idx = Uint32Array.from(new Uint16Array(buf.slice(40 + nv * 10, 40 + nv * 10 + ni * 2)));
     const P = new Float32Array(nv * 3);
     for (let i = 0; i < nv * 3; i++) { const a = i % 3; P[i] = box[a] + (pos[i] / 65535) * (box[a + 3] - box[a]); }
-    /* his second skin (tools/cyber-mesh/skin.mjs): an 'SKN1' section after the body, laid out as the body is, its head
-       48 bytes, the last two floats the waistband's height and the hems' */
+    /* his second skin (tools/cyber-mesh/skin.mjs): an 'SKN2' section after the body, laid out as the body is, its head
+       80 bytes, from byte 40 its seams: TOP, HEM, TZ, TDIP, zTop, HX, xHem, HZ, zHem (see bandOut) */
     let skin = null; const g0 = 40 + nv * 10 + ni * 4;
-    if (magic === 'BOD2' && u8.length >= g0 + 48 && String.fromCharCode(u8[g0], u8[g0 + 1], u8[g0 + 2], u8[g0 + 3]) === 'SKN1') {
+    if (magic === 'BOD2' && u8.length >= g0 + 80 && String.fromCharCode(u8[g0], u8[g0 + 1], u8[g0 + 2], u8[g0 + 3]) === 'SKN2') {
       const gv = dv.getUint32(g0 + 4, true), gi = dv.getUint32(g0 + 8, true), gb = Array.from(new Float32Array(buf.slice(g0 + 16, g0 + 40)));
-      const s0 = g0 + 48, z = new Int32Array(buf.slice(s0 + gv * 10, s0 + gv * 10 + gi * 4)), gx = new Uint32Array(gi); let p = 0;
+      const sm = Array.from(new Float32Array(buf.slice(g0 + 40, g0 + 76)));
+      const s0 = g0 + 80, z = new Int32Array(buf.slice(s0 + gv * 10, s0 + gv * 10 + gi * 4)), gx = new Uint32Array(gi); let p = 0;
       for (let i = 0; i < gi; i++) { const d = (z[i] >>> 1) ^ -(z[i] & 1); p += d; gx[i] = p; }
-      skin = { nv: gv, ni: gi, box: gb, band: [dv.getFloat32(g0 + 44, true), dv.getFloat32(g0 + 40, true)],
+      skin = { nv: gv, ni: gi, box: gb, band: [sm[1], sm[0]], seamT: [sm[2], sm[3], sm[4]], seamH: [sm[5], sm[6], sm[7], sm[8]],
         pos: new Uint16Array(buf.slice(s0, s0 + gv * 6)), nrm: new Int8Array(buf.slice(s0 + gv * 6, s0 + gv * 10)), idx: gx };
     }
     return { nv, ni, box, pos, nrm, idx, P, skin };
@@ -5435,12 +5436,18 @@ float n3(vec3 x) { vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(mix(h1(i), h1(i + vec3(1,0,0)), f.x), mix(h1(i + vec3(0,1,0)), h1(i + vec3(1,1,0)), f.x), f.y),
              mix(mix(h1(i + vec3(0,0,1)), h1(i + vec3(1,0,1)), f.x), mix(h1(i + vec3(0,1,1)), h1(i + vec3(1,1,1)), f.x), f.y), f.z); }`;
   /* what his body and his second skin share: where each is drawn, the zoom's line running down him, the dissolve's lines
-     thinning out. uBand: the hems' height, the waistband's, and 0 (no layer), 1 (his body: left out between them, his
-     hands aside) or 2 (the layer: drawn only there) */
+     thinning out. uBand: the hems' height and the waistband's at the side seam, and 0 (no layer), 1 (his body: left
+     out between them, his hands aside) or 2 (the layer: drawn only there). The seams are not level, as shorts are cut:
+     the waistband rises towards the back and dips a little at the middle of the front (uSeamT: rise per metre back,
+     the dip, his middle front to back); a hem stands square to its thigh, higher on the inside and at the front (uSeamH:
+     fall per metre out, the thigh's middle across, rise per metre forward, its middle front to back) */
   const FX = `
+uniform vec3 uSeamT; uniform vec4 uSeamH;
+float topAt(vec3 p, float t0) { return t0 + uSeamT.x * (uSeamT.z - p.z) - uSeamT.y * exp(-p.x * p.x / 0.0049) * smoothstep(uSeamT.z, uSeamT.z + 0.06, p.z); }
+float hemAt(vec3 p, float h0) { return h0 - uSeamH.x * (abs(p.x) - uSeamH.y) + uSeamH.z * (p.z - uSeamH.w); }
 bool bandOut(vec3 p, vec3 b) {
   if (b.z < 0.5) return false;
-  bool inb = p.y > b.x && p.y < b.y && abs(p.x) < 0.22;
+  bool inb = p.y > hemAt(p, b.x) && p.y < topAt(p, b.y) && abs(p.x) < 0.22;
   return b.z < 1.5 ? inb : !inb;
 }
 float aa(float d, float w) { float f = fwidth(d) * 1.2; return 1.0 - smoothstep(w, w + f, abs(d)); }
@@ -5542,7 +5549,7 @@ void main() {
   vec3 col = (vol + surf) * lines;
   /* the layer's edges: a ribbed waistband three centimetres deep and a hairline where it ends, a hairline at each hem */
   if (skin > 0.5) {
-    float top = uBand.y - vP.y, hem = vP.y - uBand.x, wb = 1.0 - smoothstep(0.029, 0.031, top);
+    float top = topAt(vP, uBand.y) - vP.y, hem = vP.y - hemAt(vP, uBand.x), wb = 1.0 - smoothstep(0.029, 0.031, top);
     float ang = atan(vP.z, vP.x), rq = ang * 220.0 / 6.2831853;
     float rib = mix(0.5, 0.5 + 0.5 * cos(ang * 220.0), 1.0 - smoothstep(0.3, 0.9, fwidth(rq)));
     col *= 1.0 - 0.08 * wb * (1.0 - rib);
@@ -5862,6 +5869,7 @@ void main() {
       const skin = mesh.skin, sb = skin ? skin.band : [9, 9];
       const him = (p, M, mirror) => {
         bodyUniforms(p, VP, Vw, M, eye, breath, mirror); gl.uniform3f(p.u.uBand, sb[0], sb[1], skin ? 1 : 0);
+        if (skin) { gl.uniform3fv(p.u.uSeamT, skin.seamT); gl.uniform4fv(p.u.uSeamH, skin.seamH); }
         gl.bindVertexArray(vao); gl.drawElements(gl.TRIANGLES, mesh.ni, gl.UNSIGNED_INT, 0);
         if (!skin) return;
         bodyUniforms(p, VP, Vw, M, eye, breath, mirror, skin.box); gl.uniform3f(p.u.uBand, sb[0], sb[1], 2);
