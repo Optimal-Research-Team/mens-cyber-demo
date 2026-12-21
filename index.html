@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Men’s Health Assessment · Cyberpunk mode (sample)</title><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VZXeqGLVzj/OPRYrCVhec41P4lJnVmly1eTwRsL/B6w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"></head><body><title>Men’s Health Assessment</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Men’s Health Assessment · Cyberpunk mode (sample)</title><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VAnritXk5YELnKKJyqD3EPN8JfSyhtFd3MW+0lUYCNY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"></head><body><title>Men’s Health Assessment</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -6031,17 +6031,15 @@ function cyBar(b) {
     <div class="rbar__bands" style="position:relative">${b.bands.map((x, i) => `<i data-state="${x.st}" class="${i === b.i ? 'here' : ''}"></i>`).join('')}<span class="rbar__dot" style="--p:${p.toFixed(1)}%"></span></div>
     ${b.cuts.length ? `<div class="rbar__cuts">${b.bands.map((x, i) => `<span>${i < b.cuts.length ? esc(b.cuts[i]) : ''}</span>`).join('')}</div>` : ''}</div>`;
 }
-/* every reading of a result on one line, over the range LifeLabs prints (to the chart's edge on a side it has no limit for);
-   decoration (the readings are in the words beside it). A result drawn once is one mark against its whole range (Dec 21);
-   once and with no range, there is nothing to draw */
+/* every reading of a result on one line, over the range LifeLabs prints where it has both limits; decoration (the readings are
+   in the words beside it) */
 function cySpark(m) {
-  const pts = m.points.filter(p => p.value != null && isFinite(p.value)), has = q => q && (q.lo != null || q.hi != null), one = pts.length === 1;
-  const r = has(m.printed) ? m.printed : has(m.lab) ? m.lab : null; if (!pts.length || (one && !r)) return '';
-  const vs = pts.map(p => p.value).concat(r ? [r.lo, r.hi, one && r.lo == null ? 0 : null, one && r.hi == null ? r.lo * 1.5 : null].filter(v => v != null) : []), lo0 = Math.min(...vs), hi0 = Math.max(...vs), pad = (hi0 - lo0) * .12 || 1, min = lo0 - pad, max = hi0 + pad;
-  const w = 300, h = 54, x = i => one ? w / 2 : 6 + (i / (pts.length - 1)) * (w - 12), y = v => h - 6 - ((v - min) / (max - min)) * (h - 12);
-  const top = r && r.hi != null ? y(r.hi) : 0, foot = r && r.lo != null ? y(r.lo) : h;
-  return `<svg class="spark" viewBox="0 0 ${w} ${h}" aria-hidden="true">${r ? `<rect x="0" y="${top.toFixed(1)}" width="${w}" height="${(foot - top).toFixed(1)}" fill="color-mix(in srgb, var(--cp-state-optimal) 10%, transparent)" stroke="color-mix(in srgb, var(--cp-state-optimal) 28%, transparent)"/>` : ''}
-    ${one ? '' : `<polyline pathLength="1" points="${pts.map((p, i) => `${x(i).toFixed(1)},${y(p.value).toFixed(1)}`).join(' ')}" fill="none" stroke="var(--cp-text-dim)" stroke-width="1.4"/>`}
+  const pts = m.points.filter(p => p.value != null && isFinite(p.value)); if (pts.length < 2) return '';
+  const r = m.printed && m.printed.lo != null && m.printed.hi != null ? m.printed : m.lab && m.lab.lo != null && m.lab.hi != null ? m.lab : null;
+  const vs = pts.map(p => p.value).concat(r ? [r.lo, r.hi] : []), lo0 = Math.min(...vs), hi0 = Math.max(...vs), pad = (hi0 - lo0) * .12 || 1, min = lo0 - pad, max = hi0 + pad;
+  const w = 300, h = 54, x = i => 6 + (i / (pts.length - 1)) * (w - 12), y = v => h - 6 - ((v - min) / (max - min)) * (h - 12);
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" aria-hidden="true">${r ? `<rect x="0" y="${y(r.hi).toFixed(1)}" width="${w}" height="${(y(r.lo) - y(r.hi)).toFixed(1)}" fill="color-mix(in srgb, var(--cp-state-optimal) 10%, transparent)" stroke="color-mix(in srgb, var(--cp-state-optimal) 28%, transparent)"/>` : ''}
+    <polyline pathLength="1" points="${pts.map((p, i) => `${x(i).toFixed(1)},${y(p.value).toFixed(1)}`).join(' ')}" fill="none" stroke="var(--cp-text-dim)" stroke-width="1.4"/>
     ${pts.map((p, i) => `<rect x="${(x(i) - 3.5).toFixed(1)}" y="${(y(p.value) - 3.5).toFixed(1)}" width="7" height="7" transform="rotate(45 ${x(i).toFixed(1)} ${y(p.value).toFixed(1)})" fill="${i === pts.length - 1 ? 'var(--cp-text-strong)' : `var(--cp-state-${cySt(stKey(m, p)) === 'out' ? 'out' : cySt(stKey(m, p)) === 'none' ? 'none' : 'optimal'})`}"/>`).join('')}</svg>`;
 }
 /* a result's full card: its drawing, the reading, its word and shape, when it was drawn, the one before, its range */
@@ -6051,7 +6049,7 @@ function cyInspect(r, o = {}) {
     <div class="ins__b"><h3 class="ins__n"><span class="dc">${esc(r.name)}</span></h3>
       <div class="ins__v">${cyVal(r, 'num')}${cyTag(r)}</div>
       <dl class="ins__dl"><dt>Drawn</dt><dd>${esc(cyDrawn(m))}</dd>${m.previous ? `<dt>Before</dt><dd>${esc(cyWas(m))}</dd>` : ''}<dt>Lab</dt><dd>LifeLabs</dd></dl>
-      ${b ? `<div class="ins__r">${cyBar(b)}${cyRange(m)}${cySpark(m)}</div>` : `${(k => k ? `<div class="ins__r">${k}</div>` : '')(cySpark(m))}${m.note ? `<p class="ins__note">${esc(m.note)}</p>` : ''}`}
+      ${b ? `<div class="ins__r">${cyBar(b)}${cyRange(m)}${cySpark(m)}</div>` : m.note ? `<p class="ins__note">${esc(m.note)}</p>` : ''}
       ${o.about !== false && ab ? `<div class="ins__about"><span class="lbl">About this test</span><p>${esc(ab)}</p></div>` : ''}</div>`;
 }
 
