@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Men’s Health Assessment · Cyberpunk mode (sample)</title><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-N2RYhnloLfTn1l7R2S/mMsiOaTcrg569yMM1QrzwO90='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"></head><body><title>Men’s Health Assessment</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Men’s Health Assessment · Cyberpunk mode (sample)</title><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VZXeqGLVzj/OPRYrCVhec41P4lJnVmly1eTwRsL/B6w='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; media-src 'self'; connect-src 'self'; frame-src 'none'; worker-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"></head><body><title>Men’s Health Assessment</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,8 +43,8 @@ h1, h2, h3, p, ul { margin: 0; } ul { padding: 0; list-style: none; }
 .fine { font-size: 12.5px; line-height: 1.5; color: var(--dim); }
 .gd { border-radius: 8px; background: rgba(17,30,14,.5); border: 1px solid rgba(255,252,247,.16); -webkit-backdrop-filter: blur(22px) saturate(150%); backdrop-filter: blur(22px) saturate(150%); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 24px 60px -24px rgba(0,0,0,.5); }
 .gl { border-radius: 8px; background: rgba(255,252,247,.86); border: 1px solid rgba(255,255,255,.6); -webkit-backdrop-filter: blur(26px) saturate(160%); backdrop-filter: blur(26px) saturate(160%); box-shadow: inset 0 1px 0 rgba(255,255,255,.75), 0 24px 60px -28px rgba(15,25,12,.4); color: var(--ink); }
-.tile { width: 48px; height: 48px; border-radius: 8px; background: var(--bone); display: grid; place-items: center; flex: none; } .tile > * { grid-area: 1 / 1; } .tile img, .tile .loop { width: 38px; height: 38px; object-fit: contain; }
-.tile.sm { width: 32px; height: 32px; border-radius: 6px; } .tile.sm img, .tile.sm .loop { width: 25px; height: 25px; }
+.tile { width: 48px; height: 48px; border-radius: 8px; background: var(--bone); display: grid; place-items: center; flex: none; } .tile > * { grid-area: 1 / 1; } .tile img { width: 38px; height: 38px; object-fit: contain; }
+.tile.sm { width: 32px; height: 32px; border-radius: 6px; } .tile.sm img { width: 25px; height: 25px; }
 .tile > img { transition: opacity .45s var(--ease); }
 
 /* the banded bar and the line of earlier results (drawn in core.js) */
@@ -60,7 +60,7 @@ h1, h2, h3, p, ul { margin: 0; } ul { padding: 0; list-style: none; }
 .zc { display: block; width: 100%; height: auto; overflow: visible; }
 /* the history chart's blocks: every range a flat block in its state's colour, out of range strongest (Dec 15) */
 .zc .rc-bg { fill: #F4F0E8; } .zc .rc-ft { fill: #EBE6DC; }
-.zn { fill: var(--c); } .zn.st-optimal { opacity: .17; } .zn.st-in_range { opacity: .1; } .zn.st-borderline { opacity: .2; } .zn.st-out_of_range { opacity: .17; }
+.zn { fill: var(--c); } .zn.st-optimal { opacity: .17; } .zn.st-in_range { opacity: .1; } .zn.st-borderline { opacity: .2; } .zn.st-out_of_range { opacity: .17; } .zn.st-none { opacity: .3; }
 .zn-t { font: 600 11px var(--sans); fill: var(--ct); } .zn-c { font: 500 10.5px var(--sans); font-variant-numeric: tabular-nums; fill: var(--dim); }
 .zn-l { stroke: rgba(31,36,28,.26); stroke-width: 1; stroke-dasharray: 3 3; } .zn-g { stroke: rgba(31,36,28,.12); stroke-width: 1; stroke-dasharray: 2 3; }
 .zc .tr-l { stroke: var(--ink); stroke-width: 1.6; } .zc .tr-v { font: 500 11px var(--sans); font-variant-numeric: tabular-nums; fill: var(--mut); } .zc .tr-v.last { fill: var(--ink); font-weight: 600; }
@@ -71,7 +71,6 @@ h1, h2, h3, p, ul { margin: 0; } ul { padding: 0; list-style: none; }
 .spd { fill: var(--c); stroke: #fff; stroke-width: 1; } .spd.lab { fill: #FFFCF7; stroke: var(--c); stroke-width: 1.4; }
 .zc .rl { stroke: var(--ct); stroke-width: 2; stroke-dasharray: none; fill: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.tr-first { color: var(--dim); font-size: 12.5px; padding: 18px 0; } .on-dk .tr-first { color: rgba(255,252,247,.72); }
 
 /* ---------- the portal around the page ---------- */
 .app { display: flex; min-height: 100vh; }
@@ -347,7 +346,7 @@ span.rw-n { display: flex; flex-direction: column; gap: 2px; min-width: 0; } spa
   .body, .body.pad { padding: 16px 16px 32px; gap: 14px; } .body.pad { padding-top: 22px; } .ov-a, .ov-b, .t-a, .t-c, .w-a { gap: 14px; } .ov-s, .w-s { gap: 14px; }
   .tk { padding: 22px 20px 20px; } .tk-n { font-size: 56px; } .fc-t { padding: 20px 18px 18px; gap: 14px; } .fc-c h2 { font-size: 26px; } .fc-p { width: 92px; height: 92px; } .fc-p img { width: 76px; height: 76px; }
   .fc-ok { padding: 0 18px 16px; } .fr { padding: 12px 18px; } .fr .v small { width: auto; } .pw { width: auto; } .fc .card-a, .card-a { padding: 14px 18px; } .card-h { padding: 18px 18px 14px; }
-  .sys { gap: 14px; padding: 12px 16px; } .tile { width: 44px; height: 44px; } .tile img, .tile .loop { width: 34px; height: 34px; } .sys-n b { font-size: 15px; } .sys-c { font-size: 12.5px; } .sys-c span { display: none; } .go { display: none; }
+  .sys { gap: 14px; padding: 12px 16px; } .tile { width: 44px; height: 44px; } .tile img { width: 34px; height: 34px; } .sys-n b { font-size: 15px; } .sys-c { font-size: 12.5px; } .sys-c span { display: none; } .go { display: none; }
   .wk { padding: 22px 20px 0; } .wk h2 { font-size: 30px; } .since-h { padding: 18px 18px 4px; } .snr { padding: 12px 18px; }
   .tkl { padding: 24px 20px; } .tkl-n { font-size: 60px; } .tkl .tkl-art { width: 130px; right: 8px; top: 56px; opacity: .3; } .yrs.dk { gap: 10px 28px; } .tkl-2 { gap: 16px; } .tkl-2 .v.lg b { font-size: 28px; }
   .fr1 { padding: 22px 20px; } .fr1-n b { font-size: 104px; } .t-b { grid-template-columns: minmax(0, 1fr); gap: 14px; } .tc { padding: 20px; } .grp { padding: 20px; } .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -390,10 +389,8 @@ span.rw-n { display: flex; flex-direction: column; gap: 2px; min-width: 0; } spa
 .tsec.has-fig .specimens { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .fig { margin: 0; } .fig-in { display: flex; justify-content: center; align-items: flex-end; gap: 18px; }
 .fig-c { position: relative; flex: none; width: 156px; height: 330px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 84%, transparent); mask-image: linear-gradient(#000 84%, transparent); }
-/* the mask makes the column a group of its own, so its loop multiplies into this paper (the section's) and not into nothing */
 .tsec .fig-c { background: #FFFCF7; }
 .fig-i { position: absolute; inset: 0 0 auto 0; aspect-ratio: 440 / 1377; } .fig-i img { display: block; width: 100%; height: 100%; }
-.fig-i .loop { position: absolute; inset: 0; object-fit: fill; }   /* the pale man's breath (Dec 17), over his still, the same size */
 .fig-ln { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; } .fig-ln line { stroke: var(--forest); stroke-width: 1; vector-effect: non-scaling-stroke; }
 .fig-p { position: absolute; z-index: 1; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: var(--cream); border: 1px solid var(--forest); color: var(--deep); font: italic 400 12.5px/18px var(--serif); text-align: center; }
 .fig figcaption { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding-bottom: 56px; font: italic 400 15px/1.3 var(--serif); color: var(--mut); }
@@ -411,7 +408,7 @@ span.rw-n { display: flex; flex-direction: column; gap: 2px; min-width: 0; } spa
 .fig-row .specimens, .fig-row .t-c { grid-column: 1 / -1; } .fig-row .fig { margin-top: -60px; } .fig-row .fig-in { flex-direction: row-reverse; } .fig-row .fig-c { height: 270px; }
 .fig-row .fig figcaption { align-items: flex-end; padding-bottom: 40px; }
 /* he is drawn in from the head down, then lettered */
-.fig-i img, .fig-i .loop { clip-path: inset(0 0 0 0); transition: clip-path 1.6s cubic-bezier(.3,.6,.2,1) .15s, opacity .45s var(--ease); } .rv-on .fig:not(.in) .fig-i img, .rv-on .fig:not(.in) .fig-i .loop { clip-path: inset(0 0 100% 0); }
+.fig-i img { clip-path: inset(0 0 0 0); transition: clip-path 1.6s cubic-bezier(.3,.6,.2,1) .15s; } .rv-on .fig:not(.in) .fig-i img { clip-path: inset(0 0 100% 0); }
 .fig-p, .fig-ln, .fig figcaption { transition: opacity .6s var(--ease) 1.2s; } .rv-on .fig:not(.in) .fig-p, .rv-on .fig:not(.in) .fig-ln, .rv-on .fig:not(.in) figcaption { opacity: 0; }
 
 
@@ -431,7 +428,7 @@ span.rw-n { display: flex; flex-direction: column; gap: 2px; min-width: 0; } spa
 .bm { display: block; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 18px 10px 14px; }
 .bm-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 0 10px 10px; } .bm-h span { font: 400 12.5px var(--sans); color: var(--dim); }
 .bm-stage { position: relative; height: 520px; } .bm-stage:not(.laid) > * { visibility: hidden; }
-.bm-fig { position: absolute; top: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); } .bm-fig > * { grid-area: 1 / 1; } .bm-fig img { display: block; width: 100%; height: 100%; opacity: .92; } .bm-fig .loop { object-fit: fill; } .bm-fig.looping > .loop { opacity: .92; }
+.bm-fig { position: absolute; top: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); } .bm-fig > * { grid-area: 1 / 1; } .bm-fig img { display: block; width: 100%; height: 100%; opacity: .92; }
 .bm-ln { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
 .bm-ln polyline { fill: none; stroke: #9DB596; stroke-width: 1; transition: stroke .2s; } .bm-ln polyline.on, .bm-ln polyline.at { stroke: var(--forest); }
 .bm-p { position: absolute; z-index: 1; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: #fff; border: 1.5px solid var(--forest); transition: background .2s, box-shadow .2s; }
@@ -440,9 +437,8 @@ span.rw-n { display: flex; flex-direction: column; gap: 2px; min-width: 0; } spa
 .bm-o { position: absolute; display: grid; place-items: center; border-radius: 50%; pointer-events: none; opacity: 0; scale: .9;
   background: radial-gradient(closest-side, #fff 52%, rgba(255,255,255,.86) 66%, rgba(255,255,255,0)); transition: opacity .22s ease, scale .4s var(--ease); }
 .bm-o { transition: opacity .22s ease, scale .4s var(--ease), z-index 0s .22s; }
-.bm-o > * { grid-area: 1 / 1; } .bm-o img, .bm-o .loop { width: 64%; height: 64%; object-fit: contain; }
-/* the clearing is a group of its own (it scales), so the loop's white paper shows where the clearing fades: cut round */
-.bm-o .loop { -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent); mask-image: radial-gradient(closest-side, #000 62%, transparent); } .bm-o > img { transition: opacity .3s var(--ease); } .bm-o.at { opacity: 1; scale: 1; z-index: 2; transition-delay: 0s; }   /* over its pin and the end of its line, which it takes the place of */
+.bm-o > * { grid-area: 1 / 1; } .bm-o img { width: 64%; height: 64%; object-fit: contain; }
+.bm-o.at { opacity: 1; scale: 1; z-index: 2; transition-delay: 0s; }   /* over its pin and the end of its line, which it takes the place of */
 @media (prefers-reduced-motion: reduce) { .bm-o { scale: 1; transition: opacity .15s linear; } }
 @media print { .bm-o { display: none; } }
 .bm-l { position: absolute; z-index: 1; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; transform: translateY(-50%); }
@@ -785,8 +781,7 @@ a.dm:hover, button.dm:hover { background: var(--wash); } .dm.on { background: #E
    Each is drawn by multiply, so its white is the page's cream and only its lines show; its top and bottom melt into the
    paper. The section's own content stands over it. */
 .has-land { position: relative; isolation: isolate; background: #FFFCF7; }   /* the paper inside the group, so multiply has something to print into */
-/* the landscape lies under the section's content (z-index -1 inside the isolated section), not the content lifted over it:
-   lifted into a stacking group of its own, a drawing's loop had no paper to multiply into and printed its white */
+/* the landscape lies under the section's content (z-index -1 inside the isolated section), not the content lifted over it */
 .has-land > .sec-in, .has-land > .dr-in { position: relative; }
 .land { position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; pointer-events: none; user-select: none; mix-blend-mode: multiply;
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 34%, #000 86%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, #000 34%, #000 86%, transparent 100%); }
@@ -867,10 +862,6 @@ a.dm:hover, button.dm:hover { background: var(--wash); } .dm.on { background: #E
    engraving (core.js ART_OF, assets/art/): at the head of a testosterone card as a specimen plate, small on the cards of the
    red cells and the performance panel, and beside "About this test" in every result's pane. A picture only: no caption. */
 .art { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); } .art > * { grid-area: 1 / 1; } .art img { display: block; width: 100%; height: 100%; object-fit: contain; }
-/* a drawing that moves: the loop's paper is white, so multiplied onto the card only its ink shows; it takes the still's place once it plays */
-.loop { display: block; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; opacity: 0; pointer-events: none; transition: opacity .45s var(--ease); }
-.looping > .loop { opacity: 1; } .art > img, .bm-fig > img { transition: opacity .45s var(--ease); } .looping > img { opacity: 0; }
-@media print { .loop { display: none; } .looping > img { opacity: 1; } }
 .spec-art { margin: -22px -24px 0; height: 132px; padding: 14px 24px; background: var(--wash); border-bottom: 1px solid var(--line); border-radius: 7px 7px 0 0; }
 .mc { position: relative; } .mc-art { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; } .mc .mc-n { font-size: 13px; color: var(--mut); } .mc-art ~ .mc-n { padding-right: 46px; }
 .pane-ab { display: grid; grid-template-columns: 124px minmax(0, 1fr); gap: 18px; align-items: start; } .pane-ab > .pane-about:only-child { grid-column: 1 / -1; }
@@ -880,7 +871,7 @@ a.dm:hover, button.dm:hover { background: var(--wash); } .dm.on { background: #E
 @media (max-width: 860px) { .spec-art { margin: -20px -20px 0; height: 112px; padding: 12px 20px; } .pane-ab { grid-template-columns: 104px minmax(0, 1fr); gap: 14px; } .pane-art { width: 104px; height: 104px; padding: 10px; } }
 
 /* The centrifuge at the foot of hematocrit's and hemoglobin's panes (Dec 17, in place of a scene in 3-D): the machine in
-   isometric view on bone, as the other drawings sit; its rotor turns in its loop (centHTML() in page.js, .loop above) */
+   isometric view on bone, as the other drawings sit (centHTML() in page.js) */
 .pane-cent { display: flex; justify-content: center; padding: 18px 14px 14px; border-radius: 8px; background: var(--bone); }
 .cent { position: relative; width: min(176px, 48%); }
 
@@ -1787,15 +1778,6 @@ function timeX(pts, x0, x1, gap) {
   for (let i = n - 1; i >= 0; i--) xs[i] = Math.min(xs[i], x1 - (n - 1 - i) * g);
   return xs;
 }
-/* a reading the line comes down to, or sets out upwards from: its label goes under the dot, clear of the line */
-const dip = (pts, i) => { const a = pts[i - 1], b = pts[i + 1], v = pts[i].value; return a ? a.value > v && (!b || b.value >= v) : !!b && b.value > v; };
-/* Where the first label starts at its point and the last ends at its point (trendSVG), the labels beside them need more
-   room than thin() gives centred ones: one that would meet the first or the last is left out (the first and last stay). */
-function ends(xs, keep, w) {
-  const n = xs.length - 1, ks = [...keep].sort((a, b) => a - b), ext = i => i === 0 ? [xs[i], xs[i] + w] : i === n ? [xs[i] - w, xs[i]] : [xs[i] - w / 2, xs[i] + w / 2];
-  const out = ks.filter(i => i === 0 || i === n || ks.every(j => j === i || (j !== 0 && j !== n) || ext(j)[1] <= ext(i)[0] - 4 || ext(j)[0] >= ext(i)[1] + 4));
-  return new Set(out);
-}
 /* which of them can carry a label `w` wide without meeting the next: the last always does */
 function thin(xs, w) {
   const keep = new Set(); let last = -Infinity; xs.forEach((x, i) => { if (x - last >= w) { keep.add(i); last = x; } });
@@ -1827,24 +1809,6 @@ const BODY = { thyroid: [.513, .1657, 'L', .150], heart: [.570, .2676, 'R', .252
    longer side this share of his width. The pins' places wait on the NP lead (mens/README.md), and so do these. */
 const ORGAN = { thyroid: ['thyroid', .22], heart: ['heart', .3], liver: ['liver', .38], metabolic: ['pancreas', .32],
   blood: ['red-cells', .24], kidney: ['kidney', .24], urine: ['bladder', .24], hormones: ['testis', .2] };
-/* His breath in the map of the body's loop (assets/loops/man.*, made by tools/man-breath.py from BREATH there: change the two
-   together). The loop is T seconds; each breath [start, in, out, depth], eased so the loop has no seam. breathField() is how far
-   the drawing moves at (u, v), shares of his width and height: the shoulders and head rise (A of his height), nothing from the
-   hips down, and the chest widens (B of his width for each unit off his middle). The page moves his pins, their lines and the
-   organ drawn in him by the same amount, frame by frame, so they stay on him. Since Dec 17 his weight also shifts once each way
-   in the loop (Peter: "some level of additional movement of the legs ... is okay"): his feet stay planted, his legs lean and
-   all of him above the hips moves over by S of his width (swayAt, -1 to 1). The pale man beside Testosterone (man-ghost.*)
-   stands the same way and moves the same, his lettered lines with him. */
-const BREATH = { T: 10, breaths: [[0.3, 2.2, 2.8, 1.0], [5.5, 2.0, 2.6, 0.82]], A: 0.0055, B: 0.04, S: 0.018 };
-const breathAt = t => { t = ((t % BREATH.T) + BREATH.T) % BREATH.T;
-  for (const [s, i, e, d] of BREATH.breaths) { if (t >= s && t < s + i) return d * (0.5 - 0.5 * Math.cos(Math.PI * (t - s) / i));
-    if (t >= s + i && t < s + i + e) return d * (0.5 + 0.5 * Math.cos(Math.PI * (t - s - i) / e)); }
-  return 0; };
-const smoothstep = (e0, e1, x) => { const k = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return k * k * (3 - 2 * k); };
-const swayAt = t => Math.sin(2 * Math.PI * (((t % BREATH.T) + BREATH.T) % BREATH.T) / BREATH.T);
-const breathField = (u, v, p, s = 0) => [BREATH.B * p * (u - 0.5) * smoothstep(0.11, 0.21, v) * (1 - smoothstep(0.36, 0.50, v)) + BREATH.S * s * Math.min(1, Math.max(0, (0.955 - v) / (0.955 - 0.53))),
-  -BREATH.A * p * (1 - smoothstep(0.19, 0.52, v))];
-
 /* One drawing for every result (assets/art/<name>.webp, made by tools/art-export.py): shown beside "About this test" in a
    result's pane, and on the testosterone cards. Each shows only what that result's own approved text names (a particle, an
    organ, a cell, a molecule), in the design system's engraved hand; it is a picture, with no words of its own. They are
@@ -1862,7 +1826,7 @@ const ART_OF = { apob: 'apob', lpa: 'lpa', ldl: 'plaque', hdl: 'hdl', tg: 'fat-c
   testosterone_total: 'testis', testosterone_free: 'ft', free_t4: 'thyroid', free_t3: 'ft3', albumin: 'alb', creatinine: 'cr', hscrp: 'crp', ferritin: 'ferr',
   vitamin_d: 'skin-sun', vitamin_b12: 'neuron', magnesium: 'crystals', calcium: 'femur', hemoglobin: 'hb', hematocrit: 'hct', platelets: 'plt',
   sodium: 'salt', potassium: 'heart', urine_protein: 'kidney', urine_glucose: 'bladder', urine_blood: 'tract' };
-/* Hematocrit and hemoglobin end their pane with a drawing of a centrifuge for blood tubes, its rotor turning (Dec 17;
+/* Hematocrit and hemoglobin end their pane with a drawing of a centrifuge for blood tubes (still since Dec 21, as every drawing is; Dec 17;
    Peter: "Cut the spinning tube for hematocrit and hemoglobin. It's gimmicky and lame. Instead ... an animated loop of
    Green Hatch-illustrated blood centrifuge"). It took the place of a scene in 3-D (a spun tube, three.js in a sandboxed
    frame), the last of three: the testis opened up (total testosterone) and bound and free (free testosterone, SHBG) were
@@ -1928,32 +1892,16 @@ function labRail(m, o = {}) {
 }
 /* the bar a result has: the clinic's bands, or the lab's range in bands of its own, or none */
 const barOf = (m, o) => m.unbanded ? labRail(m, o) : bandBar(m, o);
-/* the readings over time: one dot per draw in its state's colour (an outlined one where it is read against the lab's range) */
-function trendSVG(m, o = {}) {
-  const pts = m.points.filter(q => q.value != null); if (m.marker.valueType === 'ordinal' || !pts.length) return '';
-  const W = o.w || 240, H = o.h || 78, padX = 16, top = 16, bot = 20, dark = !!o.dark, HEX = dark ? HEXD : HEXL, p = m.marker.precision;
-  if (pts.length < 2) return `<p class="tr-first">First result. A line starts with the next draw.</p>`;
-  const vs = pts.map(q => q.value); let lo = Math.min(...vs), hi = Math.max(...vs); const pad = (hi - lo || Math.abs(hi) * 0.1 || 1) * 0.35; lo -= pad; hi += pad;
-  const xs = timeX(pts, padX, W - padX, 58), lab = ends(xs, thin(xs, labW(m, pts)), labW(m, pts)), X = i => xs[i], Y = v => top + (1 - (v - lo) / (hi - lo)) * (H - top - bot);
-  /* behind the line: the clinic's target band, or the lab's printed range where the result is read against that */
-  const g = !m.unbanded ? goalBand(m.bands) : m.lab ? { lo: m.lab.lo == null ? -Infinity : m.lab.lo, hi: m.lab.hi == null ? Infinity : m.lab.hi } : null, g0 = g ? Math.max(g.lo, lo) : 0, g1 = g ? Math.min(g.hi, hi) : 0;
-  const band = g && g1 > g0 ? `<rect class="tr-g${m.lab ? ' lab' : ''}" x="0" y="${Y(g1).toFixed(1)}" width="${W}" height="${(Y(g0) - Y(g1)).toFixed(1)}" rx="3"/>` : '';
-  const path = pts.map((q, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(q.value).toFixed(1)}`).join('');
-  const dots = pts.map((q, i) => { const last = i === pts.length - 1;
-    const k = stKey(m, q), hollow = k === 'lab_in' || k === 'lab_out';
-    return `<circle class="tr-d${last ? ' last' : ''}${hollow ? ' lab st-' + k : ''}" cx="${X(i).toFixed(1)}" cy="${Y(q.value).toFixed(1)}" r="${last ? 4.6 : 3.4}" ${hollow ? '' : `fill="${HEX[k] || HEX.none}"`}/>
-      ${lab.has(i) ? `<text class="tr-v${last ? ' last' : ''}" x="${X(i).toFixed(1)}" y="${(Y(q.value) + (dip(pts, i) ? 17 : -8)).toFixed(1)}" text-anchor="${i === 0 ? 'start' : last ? 'end' : 'middle'}">${esc(valText(m, q))}</text>
-      <text class="tr-y" x="${X(i).toFixed(1)}" y="${H - 4}" text-anchor="${i === 0 ? 'start' : last ? 'end' : 'middle'}">${esc(whenOf(m, q))}</text>` : ''}`; }).join('');
-  return `<svg class="tr${dark ? ' dk' : ''}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(m.marker.name)} over ${pts.length} draws: ${pts.map(q => valText(m, q)).join(', ')}">${band}<path class="tr-l" d="${path}" pathLength="1"/>${dots}</svg>`;
-}
 /* The readings over time against their ranges, after Superpower's first chart (Peter, Dec 15: "use background coloured
    rectangular blocks to show the normal or abnormal range"). Every range the result has is a block across the chart in
    its state's colour, named at the right with where it starts and ends; the line runs over the blocks; each reading's
    number and date sit in a row underneath, the latest marked. Every block is the same height, as every band of the bar
    above it is the same width, and a reading stands inside its own block by the bar's rule, so the line tells which range
    each reading was in and the row tells how much. A result read against LifeLabs' range has its blocks from the printed
-   range (below, inside, above it, in the women's page's words), and its readings keep their outlined marks. Nothing for a
-   result with no range, a dipstick, or a first reading.
+   range (below, inside, above it, in the women's page's words), and its readings keep their outlined marks.
+   Every result has the chart (Dec 21; Peter: "are some side panes missing graphs with ranges": 34 of the 54 had no chart). A first
+   or only reading is one dot against the whole printed range. A dipstick's steps are blocks of one height, as they have no
+   scale. A result with no range has one plain block that says so: no range is ever made up for it.
    Drawn to scale since Dec 16 (Peter, shown both: "do it to scale IMO"): height on the chart is the reading's value, so
    each block is as tall as its range and a rise of the line is a true rise. The chart always shows the whole of every
    range a reading is in (so readings well inside one range lie nearly flat, as they are, not magnified), a neighbouring
@@ -1994,14 +1942,21 @@ function chartRows(m, dmin, dmax) {
   return rows;
 }
 function rangeChart(m, o = {}) {
-  const pts = m.points.filter(q => q.value != null); if (m.marker.valueType === 'ordinal' || pts.length < 2) return '';
-  const vs = pts.map(q => q.value), dmin = Math.min(...vs), dmax = Math.max(...vs), rows = chartRows(m, dmin, dmax); if (!rows) return '';
-  const W = o.w || 400, n = rows.length, R = 92, hb = n <= 2 ? 64 : n === 3 ? 52 : n === 4 ? 44 : 40, PH = n * hb, H = PH + 54, id = 'rc-' + m.marker.id;
+  /* a dipstick's reading is its step: by number in the sample, by its printed label from a real report (as bandBar()) */
+  const ord = m.marker.valueType === 'ordinal', steps = ord ? m.bands.steps : null, eq = CHART_EQUAL || ord;
+  const pts = ord ? m.points.map(q => ({ ...q, value: q.value != null ? q.value : steps.indexOf(q.valueText) })).filter(q => q.value >= 0 && q.value < steps.length) : m.points.filter(q => q.value != null);
+  if (!pts.length) return '';
+  const vs = pts.map(q => q.value), dmin = Math.min(...vs), dmax = Math.max(...vs), span0 = (dmax - dmin || Math.abs(dmax) * .1 || 1) * .4;
+  const rows = ord ? steps.map((t, i) => ({ lo: i - .5, hi: i + .5, cls: 'st-' + m.bands.stepStates[i], name: t, key: m.bands.stepStates[i],
+      /* the state's words once for a run of steps that share it */
+      span: i === steps.length - 1 || m.bands.stepStates[i + 1] !== m.bands.stepStates[i] ? STATE_LABEL[m.bands.stepStates[i]] : '' }))
+    : chartRows(m, dmin, dmax) || [{ lo: dmin - span0, hi: dmax + span0, cls: 'st-none', name: 'No range', key: 'none', span: '' }];
+  const W = o.w || 400, n = rows.length, R = 92, hb = n === 1 ? 112 : n === 2 ? 64 : n === 3 ? 52 : n === 4 ? 44 : ord ? 34 : 40, PH = n * hb, H = PH + 54, id = 'rc-' + m.marker.id;
   /* which block a reading is in: by the lab's own reading where it is read against the lab's range, else by its value */
   const rowOf = q => { if (m.lab && q.lab) { const k = rows.findIndex(r => r.lab === q.lab); if (k >= 0) return k; }
     const k = rows.findIndex(r => q.value >= r.lo && q.value < r.hi); return k >= 0 ? k : q.value < rows[0].lo ? 0 : n - 1; };
   let Y, tops;
-  if (CHART_EQUAL) { tops = rows.map((r, k) => (n - 1 - k) * hb);
+  if (eq) { tops = rows.map((r, k) => (n - 1 - k) * hb);
     Y = q => { const k = rowOf(q), r = rows[k], t = r.hi > r.lo ? Math.max(.08, Math.min(.92, (q.value - r.lo) / (r.hi - r.lo))) : .5; return (n - 1 - k + 1 - t) * hb; }; }
   else { /* the ranges the readings are in, whole; the lowest and the highest range are open at their outer end */
     const loOf = k => k === 0 ? -Infinity : rows[k].lo, hiOf = k => k === n - 1 ? Infinity : rows[k].hi, held = rows.map((r, k) => pts.some(q => rowOf(q) === k));
@@ -2010,10 +1965,15 @@ function rangeChart(m, o = {}) {
     if (!(b > a)) { const d = Math.abs(a) * .1 || 1; a -= d; b += d; }
     /* a neighbour no wider than about half of that is shown whole */
     const core = b - a;
-    if (lowK > 0 && isFinite(loOf(lowK - 1)) && hiOf(lowK - 1) - loOf(lowK - 1) <= core * .6) { lowK--; a = loOf(lowK); }
-    if (highK < n - 1 && isFinite(hiOf(highK + 1)) && hiOf(highK + 1) - loOf(highK + 1) <= core * .6) { highK++; b = hiOf(highK); }
+    /* One reading alone: the printed range is shown whole, from nothing where it has no lower limit and half as much again
+       where it has no upper one, so the dot stands where it does in the range and not magnified against the nearest limit */
+    if (pts.length === 1 && n > 1) { const c0 = rows[0].hi, c1 = rows[n - 1].lo, isIn = r => r.key === 'optimal' || r.key === 'lab_in';
+      a = Math.min(dmin, c0, isIn(rows[0]) ? 0 : c0); b = Math.max(dmax, c1, isIn(rows[n - 1]) ? Math.max(c1 * 1.5, dmax * 1.08) : c1);
+      lowK = rows.findIndex((r, k) => hiOf(k) > a); highK = n - 1; while (highK > 0 && loOf(highK) >= b) highK--; }
+    else { if (lowK > 0 && isFinite(loOf(lowK - 1)) && hiOf(lowK - 1) - loOf(lowK - 1) <= core * .6) { lowK--; a = loOf(lowK); }
+      if (highK < n - 1 && isFinite(hiOf(highK + 1)) && hiOf(highK + 1) - loOf(highK + 1) <= core * .6) { highK++; b = hiOf(highK); } }
     /* past that, a strip of the next range at each edge (tall enough for its name), or a margin past an open end's reading */
-    const sb = lowK > 0 ? 24 : 14, st = highK < n - 1 ? 24 : 14, sc = (PH - sb - st) / (b - a), lo = a - sb / sc, hi = b + st / sc;
+    const one = pts.length === 1, sb = lowK > 0 || (one && held[0]) ? 24 : 14, st = highK < n - 1 || (one && held[n - 1]) ? 24 : 14, sc = (PH - sb - st) / (b - a), lo = a - sb / sc, hi = b + st / sc;
     const V = v => (1 - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo)) * PH;
     rows.forEach((r, k) => { r.y0 = V(Math.min(hiOf(k), hi)); r.y1 = V(Math.max(loOf(k), lo)); }); tops = rows.map(r => r.y0);
     Y = q => { const r = rows[rowOf(q)], y = V(q.value); return r.y1 - r.y0 > 7 ? Math.max(r.y0 + 3, Math.min(r.y1 - 3, y)) : y; }; }
@@ -2022,14 +1982,14 @@ function rangeChart(m, o = {}) {
      where only some dates can (hematocrit's 0.50 among them) */
   const L = Math.max(16, (labW(m, [pts[0]]) + 6) / 2 + 6), xs = timeX(pts, L, W - R, 58), X = i => xs[i], last = pts.length - 1;
   const numK = thin(xs, Math.max(30, ...pts.map(q => valText(m, q).length * 6.6 + 8))), dayK = thin(xs, labW(m, pts) + 4);
-  const blocks = rows.map((r, k) => { const y0 = CHART_EQUAL ? tops[k] : r.y0, h = CHART_EQUAL ? hb : r.y1 - r.y0; if (!(h > 0.5)) return '';
+  const blocks = rows.map((r, k) => { const y0 = eq ? tops[k] : r.y0, h = eq ? hb : r.y1 - r.y0; if (!(h > 0.5)) return '';
     const nm = h >= 17 ? `<text class="zn-t" x="${W - 10}" y="${(y0 + 15).toFixed(1)}" text-anchor="end">${esc(r.name)}</text>` : '', sp = h >= 32 && r.span ? `<text class="zn-c" x="${W - 10}" y="${(y0 + 28).toFixed(1)}" text-anchor="end">${esc(r.span)}</text>` : '';
     return `<rect class="zn ${r.cls}" x="0" y="${y0.toFixed(1)}" width="${W}" height="${h.toFixed(1)}"/><g class="${r.cls}">${nm}${sp}</g>`; }).join('');
-  const edges = (CHART_EQUAL ? tops.slice(0, -1) : rows.slice(1).map(r => r.y1)).filter(y => y > 0.5 && y < PH - 0.5).map(y => `<line class="zn-l" x1="0" x2="${W}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}"/>`).join('');
+  const edges = (eq ? tops.slice(0, -1) : rows.slice(1).map(r => r.y1)).filter(y => y > 0.5 && y < PH - 0.5).map(y => `<line class="zn-l" x1="0" x2="${W}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}"/>`).join('');
   const grid = pts.map((q, i) => `<line class="zn-g" x1="${X(i).toFixed(1)}" x2="${X(i).toFixed(1)}" y1="0" y2="${PH}"/>`).join('');
   /* the line in the colour of each block it runs through */
-  const xy = pts.map((q, i) => [X(i), Y(q)]), cutsY = CHART_EQUAL ? tops.slice(0, -1) : rows.slice(1).map(r => r.y1);
-  const keyAt = y => { if (CHART_EQUAL) return rows[Math.max(0, Math.min(n - 1, n - 1 - Math.floor(y / hb)))].key; const r = rows.find(r => y >= r.y0 && y <= r.y1); return (r || rows[0]).key; };
+  const xy = pts.map((q, i) => [X(i), Y(q)]), cutsY = eq ? tops.slice(0, -1) : rows.slice(1).map(r => r.y1);
+  const keyAt = y => { if (eq) return rows[Math.max(0, Math.min(n - 1, n - 1 - Math.floor(y / hb)))].key; const r = rows.find(r => y >= r.y0 && y <= r.y1); return (r || rows[0]).key; };
   const path = rangeLine(xy, cutsY, keyAt, 'tr-l rl');
   const dots = pts.map((q, i) => { const k = stKey(m, q), hollow = k === 'lab_in' || k === 'lab_out', on = i === last;
     return `<circle class="tr-d${on ? ' last' : ''}${hollow ? ' lab st-' + k : ''}" cx="${X(i).toFixed(1)}" cy="${Y(q).toFixed(1)}" r="${on ? 5.2 : 4}"${hollow ? '' : ` fill="${HEXL[k] || HEXL.none}"`}/>`; }).join('');
@@ -2037,7 +1997,7 @@ function rangeChart(m, o = {}) {
     return `${numK.has(i) ? `<text class="tr-v${on ? ' last' : ''}" x="${x}" y="${PH + 18}" text-anchor="middle">${esc(valText(m, q))}</text>` : ''}
       ${on ? `<rect class="rc-now" x="${(X(i) - w / 2).toFixed(1)}" y="${PH + 28}" width="${w.toFixed(1)}" height="20" rx="10"/>` : ''}${dayK.has(i) ? `<text class="tr-y${on ? ' last' : ''}" x="${x}" y="${PH + 42}" text-anchor="middle">${esc(whenOf(m, q))}</text>` : ''}`; }).join('');
   const said = pts.map(q => `${valText(m, q)} ${(stWord(m, q) || '').toLowerCase()}`.trim()).join(', ');
-  return `<svg class="tr zc${CHART_EQUAL ? '' : ' prop'}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(m.marker.name)} over ${pts.length} draws, against its ranges (${esc(rows.slice().reverse().map(r => r.name + (r.span ? ' ' + r.span : '')).join('; '))}): ${esc(said)}">
+  return `<svg class="tr zc${eq ? '' : ' prop'}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(m.marker.name)} over ${plural(pts.length, 'draw', 'draws')}, against its ranges (${esc(rows.slice().reverse().map(r => r.name + (r.span ? ' ' + r.span : '')).join('; '))}): ${esc(said)}">
     <defs><clipPath id="${id}"><rect width="${W}" height="${H}" rx="12"/></clipPath></defs><g clip-path="url(#${id})"><rect class="rc-bg" width="${W}" height="${H}"/>${blocks}<rect class="rc-ft" y="${PH + 24}" width="${W}" height="${H - PH - 24}"/></g>
     ${edges}${grid}${path}${dots}${row}</svg>`;
 }
@@ -3726,7 +3686,7 @@ function renderTerrace(el, opts) {
 /* The second section stays "Testosterone" (Peter's pick, Dec 6, 2026, of three layouts he was shown: mens/README.md): its
    three specimens as they were, and the other hormone results the order lists after them as small cards. */
 const VIEWS = [['overview', 'Overview'], ['testosterone', 'Testosterone'], ['all', 'All biomarkers']];
-const ART = { plate: {}, cream: {}, figure: {}, wordmark: '', shore: '', art: 'assets/art/', land: 'assets/land/', loops: 'assets/loops/' };   /* filled in by build.py; art is the folder of the results' drawings, figs the folder of the 3-D figure page and loops the folder of the drawings that move, all served beside the page */
+const ART = { plate: {}, cream: {}, figure: {}, wordmark: '', shore: '', art: 'assets/art/', land: 'assets/land/' };   /* filled in by build.py; art is the folder of the results' drawings and land the landscapes', both served beside the page */
 /* "Ask your NP" and "Book a visit" belong to the portal (its care-team thread and booking flow) and their
    wording waits on the clinic. Off here; the portal turns them on and listens for [data-act]. */
 const PORTAL_ACTIONS = false;
@@ -3752,33 +3712,13 @@ const landImg = (k, cls, sizes) => { if (!ART.land) return ''; const [n, ...ws] 
   return `<img class="${cls}" src="${f(ws[Math.min(1, ws.length - 1)])}" srcset="${ws.map(w => `${f(w)} ${w}w`).join(', ')}" sizes="${sizes}" alt="" loading="lazy" decoding="async">`; };
 const landBox = (k, cls, sizes) => ART.land ? `<div class="land ${cls}" aria-hidden="true">${landImg(k, '', sizes)}</div>` : '';
 /* a result's own drawing (core.js ART_OF), or one named outright: decorative, so it is hidden from a screen reader and has no words */
-/* Every drawing moves (Dec 17; Peter, of the three loops tried beside their stills: "yes push looping videos pls", then of the
-   rest: "do all the other 38 looping drawings, please. They look good"): the 41 results' drawings and the standing man of the
-   map of the body; not the hero's "On the body" (its card is glass over the film, which a multiplied loop cannot reach, so it
-   showed as a white box) and not the small drawings at a card's corner (artTag). Each is a 3.7 s loop made from its own
-   engraving: a soft light passes over the ink and nothing in the drawing moves, so no loop shows a process. Its paper is
-   white so that, multiplied onto the page, only its ink shows. The still stays under it and is what shows until the loop
-   plays: with reduced motion, without the files (ART.loops empty, or a host that does not serve them) and in print. A loop
-   is fetched only when it comes into view and plays only while it is seen and nothing covers it (loops(), in the page's own
-   scope). */
-const LOOPS = Object.fromEntries(('testis hct man man-ghost hdl tc nonhdl ratio glu a1c ft shbg boundfree tsh ft3 alp alb cr crp ferr hb wbc plt mcv rdw '
-  + 'tract lpa glomerulus skin-sun fat-cells apob plaque liver pancreas thyroid kidney crystals red-cells salt bladder neuron femur heart inflammation plate-heart plate-liver centrifuge '
-  /* Dec 18: the 14 drawings of the results read against LifeLabs' range, their light drawn by tools/loops-small.py --art */
-  + 'lh fsh psa psaf e2 prl dheas tsat cl hco3 urea tp ast bili').split(' ').map(k => [k, 1]));
-/* a drawing shown small plays its small copy (name.s.*, 240 px on its longer side: tools/loops-small.py); own: the page starts and
-   stops it itself, not when it nears the screen */
-const loopTag = (name, small, own) => ART.loops && LOOPS[name] && !REDUCED() ? `<video class="loop" data-loop="${name}${small ? '.s' : ''}"${own ? ' data-own="1"' : ''} muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1"></video>` : '';
-/* Dec 17 (Peter: "the illustrations are not animated ... the specific category organ illustrations"): the small drawings at a
-   card's corner move too, each playing its small copy */
-const artTag = (name, cls = '') => name && ART.art ? `<span class="art ${cls}" aria-hidden="true"><img src="${esc(ART.art + name)}.webp" alt="" loading="lazy" decoding="async">${loopTag(name, cls === 'mc-art')}</span>` : '';
-const LOOP_KIND = typeof document !== 'undefined' && document.createElement('video').canPlayType('video/webm; codecs="vp9"') ? 'webm' : 'mp4';
+/* Every drawing is still (Dec 21; Peter: "revert to Non-moving green hatched illustrations ... the movement is straight up
+   distracting", of the two standing men and each result's drawing). From Dec 17 to then each was a short loop; the page carries
+   no such video now. Don't make the engravings move again. */
+const artTag = (name, cls = '') => name && ART.art ? `<span class="art ${cls}" aria-hidden="true"><img src="${esc(ART.art + name)}.webp" alt="" loading="lazy" decoding="async"></span>` : '';
 const artOf = (m, cls = '') => artTag(m && ART_OF[m.marker.id], cls);
-/* a body system's drawing, and the loop it plays: the system's own result drawing where it is the same engraving as its plate,
-   and the plate's own passing light where it is not (Heart & lipids and Liver: their plates are other engravings than the
-   heart and liver in the panes) or there is none (Inflammation & iron); tools/loops-small.py --light */
-const TILE_LOOP = { heart: 'plate-heart', metabolic: 'pancreas', hormones: 'testis', thyroid: 'thyroid', liver: 'plate-liver', kidney: 'kidney',
-  inflammation: 'inflammation', nutrients: 'crystals', blood: 'red-cells', electrolytes: 'salt', urine: 'bladder' };
-const tile = (id, cls = '') => `<span class="tile ${cls}"><img src="${ART.plate[id] || ''}" alt="">${ART.plate[id] ? loopTag(TILE_LOOP[id], true) : ''}</span>`;
+/* a body system's drawing */
+const tile = (id, cls = '') => `<span class="tile ${cls}"><img src="${ART.plate[id] || ''}" alt=""></span>`;
 const CHEV = '<svg class="chev" aria-hidden="true" width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3.8 5 6.8l3-3"/></svg>';
 /* a day in a sentence: its year is left off while it is the year the page stands in */
 const dayOrDate = iso => NOWD && iso.slice(0, 4) === NOWD.at.slice(0, 4) ? dayLong(iso) : formatLongDate(iso);
@@ -3992,8 +3932,8 @@ function secTestosterone() {
      by a dotted line. He stands beside the section; where there is no room beside, he is cut at the thigh and stands above
      the cards. Lettered like a plate in an atlas, and the letters are the caption's. Without the drawing, the testis plate. */
   const fig = !ART.figure.ghost ? '' : `<figure class="fig rv" role="img" aria-label="A standing man. The pituitary, beneath the brain, and the testes are drawn in him and joined by a dotted line.">
-      <div class="fig-in"><div class="fig-c"><div class="fig-i"><img src="${ART.figure.ghost}" alt="">${loopTag('man-ghost')}
-          <svg class="fig-ln" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="26" y1="6.4" x2="41" y2="7" data-u=".41" data-v=".07"/><line x1="76" y1="55.6" x2="60.5" y2="53" data-u=".605" data-v=".53"/></svg>
+      <div class="fig-in"><div class="fig-c"><div class="fig-i"><img src="${ART.figure.ghost}" alt="">
+          <svg class="fig-ln" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="26" y1="6.4" x2="41" y2="7"/><line x1="76" y1="55.6" x2="60.5" y2="53"/></svg>
           <span class="fig-p" style="left:22%;top:6.4%" aria-hidden="true">a</span><span class="fig-p" style="left:80%;top:55.6%" aria-hidden="true">b</span></div></div>
         <figcaption><span><i>a</i>The pituitary</span><span><i>b</i>The testes</span></figcaption></div></figure>`;
   /* why red cells sit beside testosterone: the clinic's own sentence about the test, quoted */
@@ -4313,7 +4253,7 @@ function bodyMap() {
   const name = s => `<button type="button" data-go="all" data-sys="${esc(s.id)}" aria-label="${esc(s.label)}: ${healthyLine(s)}. Go to its results">${esc(s.label)}</button>`;
   return `<aside class="draw rv"><nav class="bm" aria-label="Body systems, on the figure">
       <div class="bm-h"><p class="eb">Every result, on the body</p><span>${plural(ALL.length, 'result', 'results')}</span></div>
-      <div class="bm-stage" id="bodyMap"><div class="bm-fig" aria-hidden="true"><img src="${ART.figure.man}" alt="">${loopTag('man')}</div>${ART.art ? here.filter(s => ORGAN[s.id]).map(s => `<span class="bm-o" data-sys="${esc(s.id)}" data-src="${esc(ART.art + ORGAN[s.id][0])}.webp" aria-hidden="true"></span>`).join('') : ''}<svg class="bm-ln" aria-hidden="true"></svg>
+      <div class="bm-stage" id="bodyMap"><div class="bm-fig" aria-hidden="true"><img src="${ART.figure.man}" alt=""></div>${ART.art ? here.filter(s => ORGAN[s.id]).map(s => `<span class="bm-o" data-sys="${esc(s.id)}" data-src="${esc(ART.art + ORGAN[s.id][0])}.webp" aria-hidden="true"></span>`).join('') : ''}<svg class="bm-ln" aria-hidden="true"></svg>
         ${here.map(s => `<div class="bm-l ${BODY[s.id][2]}" data-sys="${esc(s.id)}">${name(s)}${dots(s)}</div><i class="bm-p" data-sys="${esc(s.id)}" aria-hidden="true"></i>`).join('')}</div>
       ${whole.length ? `<div class="bm-w"><p class="eb">Whole body</p>${whole.map(s => `<div class="bm-r" data-sys="${esc(s.id)}">${name(s)}${dots(s)}</div>`).join('')}</div>` : ''}
     </nav><p class="draw-cap">A dot for each result, in the colour of its state, beside the part of the body it reads. Choose a name to go to its results.</p></aside>`;
@@ -4364,15 +4304,13 @@ function printHTML() {
 
 /* ---------- the centrifuge at the foot of the pane (core.js CENT_OF) ----------
    An engraving with no words of a benchtop centrifuge in isometric view, lid open, a deep bowl and a cone-shaped rotor of
-   eight capped tubes leaning in it (tools/centrifuge-export.py). Its rotor turns in a loop like every drawing's (LOOPS,
-   loops()): the machine held still, only the rotor taken from the clip, so it turns in depth, its tubes coming round the
-   cone. Until the loop plays, with reduced motion, in print and without the files, it is the engraving as drawn. It took
-   the place of a rotor seen from above and flattened into the recess (Peter: "the top level of the centrifuge drawing ...
-   itself is flat and two dimensional ... it needs to be fixed"). */
+   eight capped tubes leaning in it (tools/centrifuge-export.py). It took the place of a rotor seen from above and flattened
+   into the recess (Peter: "the top level of the centrifuge drawing ... itself is flat and two dimensional ... it needs to be
+   fixed"); its rotor turned in a loop until Dec 21, when every drawing was made still. */
 const CENT_RATIO = '382 / 600';
 function centHTML(m) {
   if (!CENT_OF[m.marker.id] || !ART.art) return '';
-  return `<div class="pane-cent" aria-hidden="true"><span class="art cent" style="aspect-ratio:${CENT_RATIO}"><img src="${esc(ART.art)}centrifuge.webp" alt="" decoding="async">${loopTag('centrifuge')}</span></div>`;
+  return `<div class="pane-cent" aria-hidden="true"><span class="art cent" style="aspect-ratio:${CENT_RATIO}"><img src="${esc(ART.art)}centrifuge.webp" alt="" decoding="async"></span></div>`;
 }
 
 /* ---------- the detail pane (a side pane; a sheet on a phone) ---------- */
@@ -4399,7 +4337,7 @@ function paneHTML(m, steps) {
     const dp = Math.max(mk.precision || 0, (String(limT).split('.')[1] || '').length);
     return `<p class="pane-def"><b>${esc(fmtT(+Math.abs(m.latest.value - lim).toFixed(dp), dp))} ${esc(mk.unit)}</b> ${hi ? 'above' : 'below'} LifeLabs’ ${hi ? 'upper' : 'lower'} limit of ${esc(limT)}</p>`; })();
   const labK = !m.printed ? '' : `<dl class="pane-k"><div><dt>LifeLabs’ range</dt><dd>${esc(m.printed.text)} ${esc(m.printed.unit)}</dd></div></dl>${m.refPlaceholder ? '<p class="fine ph">Sample only: this range is a placeholder, not the range LifeLabs prints.</p>' : ''}`;
-  const about = mk.copy.about || mk.copy.why || '', art = artOf(m, 'pane-art');
+  const about = mk.copy.about || mk.copy.why || '', art = artOf(m, 'pane-art'), chart = rangeChart(m, { w: W });
   const key = !bar.includes('bb-pp') ? '' : `<p class="bb-key"><span><i class="k-was"></i>${esc(valText(m, m.previous))} ${esc(inWhen(m, m.previous))}</span><span><i class="k-now st-${st}"></i>${esc(valText(m))} now</span></p>`;
   return `<div class="pane-grab" aria-hidden="true"></div>${walk}
     <div class="pane-in">
@@ -4409,7 +4347,7 @@ function paneHTML(m, steps) {
     ${past || `<p class="pane-def">${esc(m.unbanded ? m.note : STATE_DEFINITION[st] || '')}</p>`}
     ${bar ? `<div class="pane-bar${m.lab ? ' lab' : ''}">${names}${bar}${key}${labK}</div>` : ''}
     <h3 class="eb">Your results</h3>
-    ${ord ? '' : `<div class="pane-tr">${rangeChart(m, { w: W, h: 210 }) || trendSVG(m, { w: W, h: 150 })}</div>`}
+    ${chart ? `<div class="pane-tr">${chart}</div>` : ''}
     <table class="draws${ser ? ' ser' : ''}"><tbody>${draws}</tbody></table>
     ${m.stale ? `<p class="fine">Not repeated at this draw. The result shown is the most recent one.</p>` : ''}
     ${about ? `<h3 class="eb">About this test</h3>
@@ -4566,15 +4504,6 @@ function start() {
   /* The names stand either side of the figure, each joined to its pin by a hairline, and the figure is as large as the
      room allows: beside the sheets, as tall as the screen has under the bar; above them (no room beside), as wide as the
      names leave. The card is then as tall as the figure. */
-  /* He breathes in his loop: his pins, their lines and the organ drawn in him move with the drawing (breathField, core.js), at
-     the time of the frame on screen; at rest when the loop is not playing (reduced motion, no files, print) */
-  let manT = null;
-  function breathe(t = manT) {
-    const st = $('#bodyMap', view), r = st && st._br; if (!r) return; const p = t == null ? 0 : breathAt(t), s = t == null ? 0 : swayAt(t);
-    r.items.forEach(i => { const [u, v] = breathField(i.u, i.v, p, s), x = u * r.fw, y = v * r.fh, tr = t != null ? `${x.toFixed(2)}px ${y.toFixed(2)}px` : '';
-      if (i.pin) i.pin.style.translate = tr; if (i.o) i.o.style.translate = tr;
-      if (i.line) i.line.setAttribute('points', `${(i.px + x).toFixed(1)},${(i.py + y).toFixed(1)} ${i.rest}`); });
-  }
   function layMap() {
     const st = $('#bodyMap', view); if (!st) return; const draw = st.closest('.draw'), card = st.closest('.bm'), cap = $('.draw-cap', draw), fig = $('.bm-fig', st), labs = $$('.bm-l', st);
     const W = st.clientWidth; if (!W) return;
@@ -4589,11 +4518,9 @@ function start() {
       pin.style.left = px.toFixed(1) + 'px'; pin.style.top = py.toFixed(1) + 'px'; l.style.top = y.toFixed(1) + 'px';
       l.style.left = L ? '' : (x0 + fw + 13).toFixed(1) + 'px'; l.style.right = L ? (W - (x0 - 13)).toFixed(1) + 'px' : '';
       return `<polyline data-sys="${k}"${l.classList.contains('on') ? ' class="on"' : ''} points="${px.toFixed(1)},${py.toFixed(1)} ${kx.toFixed(1)},${y.toFixed(1)} ${ex.toFixed(1)},${y.toFixed(1)}"/>`; }).join('');
-    /* the organ drawn in him for each name, centred on its pin; and where each pin, line and organ rests, for his breath */
-    const items = labs.map(l => { const k = l.dataset.sys, [cx, cy] = BODY[k], px = x0 + cx * fw, py = cy * fh, o = $(`.bm-o[data-sys="${k}"]`, st), line = $(`polyline[data-sys="${k}"]`, svg);
-      if (o) { const d = ORGAN[k][1] * fw * 1.5; o.style.cssText = `left:${(px - d / 2).toFixed(1)}px;top:${(py - d / 2).toFixed(1)}px;width:${d.toFixed(1)}px;height:${d.toFixed(1)}px`; }
-      return { u: cx, v: cy, px, py, pin: $(`.bm-p[data-sys="${k}"]`, st), o, line, rest: line ? line.getAttribute('points').split(' ').slice(1).join(' ') : '' }; });
-    st._br = { fw, fh, items }; breathe();
+    /* the organ drawn in him for each name, centred on its pin */
+    labs.forEach(l => { const k = l.dataset.sys, [cx, cy] = BODY[k], px = x0 + cx * fw, py = cy * fh, o = $(`.bm-o[data-sys="${k}"]`, st);
+      if (o) { const d = ORGAN[k][1] * fw * 1.5; o.style.cssText = `left:${(px - d / 2).toFixed(1)}px;top:${(py - d / 2).toFixed(1)}px;width:${d.toFixed(1)}px;height:${d.toFixed(1)}px`; } });
     st.classList.add('laid');
   }
   /* Which layout each section takes follows the room the section itself has, not the window's: inside the portal the
@@ -4875,14 +4802,10 @@ function start() {
   /* a name lights its own pin and line, and draws its organ in him, while the pointer or the focus is on it */
   /* the organs' drawings are fetched once the pointer or the focus comes onto the map, so the first is there by the time a name is */
   const warmOrgans = bm => { if (bm.dataset.warm) return; bm.dataset.warm = '1';
-    $$('.bm-o[data-src]', bm).forEach(o => { const i = new Image(); i.alt = ''; i.decoding = 'async'; i.src = o.dataset.src; o.append(i);
-      o.insertAdjacentHTML('beforeend', loopTag(ORGAN[o.dataset.sys][0], true, true)); const v = $('video', o);
-      if (v) { v.addEventListener('playing', () => o.classList.add('looping')); v.addEventListener('error', () => { o.classList.remove('looping'); v.remove(); }); } }); };
-  const organLoop = (o, on) => { const v = o && $('video.loop', o); if (!v) return;
-    if (on && !REDUCED() && !pageCovered() && !document.hidden) { if (!v.src) v.src = `${ART.loops}${v.dataset.loop}.${LOOP_KIND}`; const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause(); };
+    $$('.bm-o[data-src]', bm).forEach(o => { const i = new Image(); i.alt = ''; i.decoding = 'async'; i.src = o.dataset.src; o.append(i); }); };
   const mapAt = (e, on) => { const bm = on && e.target.closest && e.target.closest('.bm'); if (bm) warmOrgans(bm);
     const l = e.target.closest && e.target.closest('.bm-l, .bm-r'); if (!l || (!on && e.relatedTarget && l.contains(e.relatedTarget))) return;
-    $$(`.bm [data-sys="${l.dataset.sys}"]`, view).forEach(el => { el.classList.toggle('at', on); if (el.classList.contains('bm-o')) organLoop(el, on); }); };
+    $$(`.bm [data-sys="${l.dataset.sys}"]`, view).forEach(el => el.classList.toggle('at', on)); };
   view.addEventListener('pointerover', e => mapAt(e, true)); view.addEventListener('pointerout', e => mapAt(e, false));
   view.addEventListener('focusin', e => mapAt(e, true)); view.addEventListener('focusout', e => mapAt(e, false));
   let framed = false;
@@ -4949,20 +4872,6 @@ function start() {
       dr.addEventListener('touchstart', () => { dr.dataset.swipe = '1'; }, { passive: true, once: true }); }
     /* the map of the body is laid out now, again when its fonts arrive, and whenever its room changes */
     const map = $('#bodyMap', view);
-    /* his breath follows the frame the loop is showing (each new frame where the browser says so, else each refresh) */
-    const follow = (mv, at) => { if (!mv) return; let on = false, cb = 0; const rvfc = !!mv.requestVideoFrameCallback;
-      const tick = (now, meta) => { if (!on) return; at(meta ? meta.mediaTime : mv.currentTime); cb = rvfc ? mv.requestVideoFrameCallback(tick) : requestAnimationFrame(() => tick()); };
-      const stop = () => { on = false; if (cb) { if (rvfc) mv.cancelVideoFrameCallback(cb); else cancelAnimationFrame(cb); cb = 0; } };
-      mv.addEventListener('playing', () => { if (!on) { on = true; tick(); } });
-      /* paused where its frame still shows: there; paused away (removed, or reduced motion turned on) or failed: at rest, as the still */
-      mv.addEventListener('pause', () => { stop(); at(mv.isConnected && mv.parentNode && mv.parentNode.classList.contains('looping') ? mv.currentTime : null); });
-      mv.addEventListener('emptied', () => { stop(); at(null); }); mv.addEventListener('error', () => { stop(); at(null); });
-      onTeardown(stop); };
-    follow(map && $('.bm-fig video.loop', map), t => { manT = t; breathe(); });
-    /* the pale man beside Testosterone: the end of each lettered line that touches him (its place in his drawing, in hundredths) */
-    const gi = $('.fig-i', view), gl = gi ? $$('.fig-ln line[data-u]', gi) : [];
-    follow(gi && $('video.loop', gi), t => { const p = t == null ? 0 : breathAt(t), s = t == null ? 0 : swayAt(t);
-      gl.forEach(l => { const u = +l.dataset.u, v = +l.dataset.v, [du, dv] = breathField(u, v, p, s); l.setAttribute('x2', (100 * (u + du)).toFixed(2)); l.setAttribute('y2', (100 * (v + dv)).toFixed(2)); }); });
     lay(true); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => lay(true));
     if (map && 'ResizeObserver' in window) { const ro = new ResizeObserver(() => lay()); ro.observe(map.closest('.draw')); onTeardown(() => ro.disconnect()); }
     frame();
@@ -5129,38 +5038,6 @@ function start() {
   let routeLater = false;
   document.addEventListener('pagecover', e => { if (e.detail) stopPlay(); else if (routeLater) { routeLater = false; route(false); } });
   addEventListener('resize', cover);
-  /* The drawings that move (see LOOPS): each loop is watched from the moment it is drawn into the page. It is given its file
-     when it first comes near the screen, plays while it is on it, and stands still when it leaves it, when the tab is
-     hidden, and under a cover (unless it is in what covers the page: a result's sheet on a phone). Its still is put away
-     only once it plays; a file that cannot be had takes the loop away and leaves the still. A loop taken out of the page
-     lets its file go. */
-  (function loops() {
-    if (!ART.loops || !('IntersectionObserver' in window) || !('MutationObserver' in window)) return;
-    const near = new Set(), kind = LOOP_KIND;
-    const run = v => { const inSheet = !!v.closest('#pane'), go = near.has(v) && v.isConnected && !document.hidden && !REDUCED() && (!pageCovered() || (inSheet && !COVERS.has('cyber')));
-      if (!go && REDUCED() && v.parentNode) v.parentNode.classList.remove('looping');   /* the still, before the pause (follow() reads it) */
-      if (go) { if (!v.dataset.src) { v.dataset.src = kind; v.src = `${ART.loops}${v.dataset.loop}.${kind}`; }
-        const p = v.play(); if (p && p.catch) p.catch(() => {}); } else if (!v.paused) v.pause(); };
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) near.add(e.target); else near.delete(e.target); run(e.target); }), { rootMargin: '80px 0px' });
-    const add = v => { if (v.dataset.w || v.dataset.own) return; v.dataset.w = '1';
-      v.addEventListener('playing', () => v.parentNode && v.parentNode.classList.add('looping'));
-      v.addEventListener('error', () => { io.unobserve(v); near.delete(v); if (v.parentNode) v.parentNode.classList.remove('looping'); v.remove(); });
-      io.observe(v); };
-    const drop = v => { io.unobserve(v); near.delete(v); if (v.dataset.src) { v.pause(); v.removeAttribute('src'); try { v.load(); } catch (e) {} } };
-    /* the terrace redraws its SVG often: nothing under an SVG can be a video, so it is passed over at once */
-    const each = (n, f) => { if (n.nodeType !== 1 || n.namespaceURI === 'http://www.w3.org/2000/svg') return; if (n.matches('video.loop')) f(n); else n.querySelectorAll('video.loop').forEach(f); };
-    new MutationObserver(ms => ms.forEach(m => { m.addedNodes.forEach(n => each(n, add)); m.removedNodes.forEach(n => each(n, v => { if (!v.isConnected) drop(v); })); }))
-      .observe(app, { childList: true, subtree: true });
-    app.querySelectorAll('video.loop').forEach(add);
-    const all = () => near.forEach(run);
-    document.addEventListener('pagecover', all); document.addEventListener('visibilitychange', all);
-    /* reduced motion turned on or off while the page is open: the loops the page started itself (an organ in the man) too */
-    const mq = matchMedia('(prefers-reduced-motion: reduce)'), own = () => {
-      /* every loop on the page, near or not (one that played and was scrolled past keeps its frame showing): back to its still */
-      if (REDUCED()) app.querySelectorAll('video.loop').forEach(v => { if (v.parentNode) v.parentNode.classList.remove('looping'); v.pause(); });
-      all(); };
-    if (mq.addEventListener) mq.addEventListener('change', own);
-  })();
   function closeTable(refocus, quiet) {
     if (!table) return; if (tableRO) { tableRO.disconnect(); tableRO = null; } table.remove(); table = null; root.classList.remove('led-open'); cover();
     if (refocus && tableFrom && tableFrom.focus && document.contains(tableFrom)) tableFrom.focus({ preventScroll: true });
@@ -6154,15 +6031,17 @@ function cyBar(b) {
     <div class="rbar__bands" style="position:relative">${b.bands.map((x, i) => `<i data-state="${x.st}" class="${i === b.i ? 'here' : ''}"></i>`).join('')}<span class="rbar__dot" style="--p:${p.toFixed(1)}%"></span></div>
     ${b.cuts.length ? `<div class="rbar__cuts">${b.bands.map((x, i) => `<span>${i < b.cuts.length ? esc(b.cuts[i]) : ''}</span>`).join('')}</div>` : ''}</div>`;
 }
-/* every reading of a result on one line, over the range LifeLabs prints where it has both limits; decoration (the readings are
-   in the words beside it) */
+/* every reading of a result on one line, over the range LifeLabs prints (to the chart's edge on a side it has no limit for);
+   decoration (the readings are in the words beside it). A result drawn once is one mark against its whole range (Dec 21);
+   once and with no range, there is nothing to draw */
 function cySpark(m) {
-  const pts = m.points.filter(p => p.value != null && isFinite(p.value)); if (pts.length < 2) return '';
-  const r = m.printed && m.printed.lo != null && m.printed.hi != null ? m.printed : m.lab && m.lab.lo != null && m.lab.hi != null ? m.lab : null;
-  const vs = pts.map(p => p.value).concat(r ? [r.lo, r.hi] : []), lo0 = Math.min(...vs), hi0 = Math.max(...vs), pad = (hi0 - lo0) * .12 || 1, min = lo0 - pad, max = hi0 + pad;
-  const w = 300, h = 54, x = i => 6 + (i / (pts.length - 1)) * (w - 12), y = v => h - 6 - ((v - min) / (max - min)) * (h - 12);
-  return `<svg class="spark" viewBox="0 0 ${w} ${h}" aria-hidden="true">${r ? `<rect x="0" y="${y(r.hi).toFixed(1)}" width="${w}" height="${(y(r.lo) - y(r.hi)).toFixed(1)}" fill="color-mix(in srgb, var(--cp-state-optimal) 10%, transparent)" stroke="color-mix(in srgb, var(--cp-state-optimal) 28%, transparent)"/>` : ''}
-    <polyline pathLength="1" points="${pts.map((p, i) => `${x(i).toFixed(1)},${y(p.value).toFixed(1)}`).join(' ')}" fill="none" stroke="var(--cp-text-dim)" stroke-width="1.4"/>
+  const pts = m.points.filter(p => p.value != null && isFinite(p.value)), has = q => q && (q.lo != null || q.hi != null), one = pts.length === 1;
+  const r = has(m.printed) ? m.printed : has(m.lab) ? m.lab : null; if (!pts.length || (one && !r)) return '';
+  const vs = pts.map(p => p.value).concat(r ? [r.lo, r.hi, one && r.lo == null ? 0 : null, one && r.hi == null ? r.lo * 1.5 : null].filter(v => v != null) : []), lo0 = Math.min(...vs), hi0 = Math.max(...vs), pad = (hi0 - lo0) * .12 || 1, min = lo0 - pad, max = hi0 + pad;
+  const w = 300, h = 54, x = i => one ? w / 2 : 6 + (i / (pts.length - 1)) * (w - 12), y = v => h - 6 - ((v - min) / (max - min)) * (h - 12);
+  const top = r && r.hi != null ? y(r.hi) : 0, foot = r && r.lo != null ? y(r.lo) : h;
+  return `<svg class="spark" viewBox="0 0 ${w} ${h}" aria-hidden="true">${r ? `<rect x="0" y="${top.toFixed(1)}" width="${w}" height="${(foot - top).toFixed(1)}" fill="color-mix(in srgb, var(--cp-state-optimal) 10%, transparent)" stroke="color-mix(in srgb, var(--cp-state-optimal) 28%, transparent)"/>` : ''}
+    ${one ? '' : `<polyline pathLength="1" points="${pts.map((p, i) => `${x(i).toFixed(1)},${y(p.value).toFixed(1)}`).join(' ')}" fill="none" stroke="var(--cp-text-dim)" stroke-width="1.4"/>`}
     ${pts.map((p, i) => `<rect x="${(x(i) - 3.5).toFixed(1)}" y="${(y(p.value) - 3.5).toFixed(1)}" width="7" height="7" transform="rotate(45 ${x(i).toFixed(1)} ${y(p.value).toFixed(1)})" fill="${i === pts.length - 1 ? 'var(--cp-text-strong)' : `var(--cp-state-${cySt(stKey(m, p)) === 'out' ? 'out' : cySt(stKey(m, p)) === 'none' ? 'none' : 'optimal'})`}"/>`).join('')}</svg>`;
 }
 /* a result's full card: its drawing, the reading, its word and shape, when it was drawn, the one before, its range */
@@ -6172,7 +6051,7 @@ function cyInspect(r, o = {}) {
     <div class="ins__b"><h3 class="ins__n"><span class="dc">${esc(r.name)}</span></h3>
       <div class="ins__v">${cyVal(r, 'num')}${cyTag(r)}</div>
       <dl class="ins__dl"><dt>Drawn</dt><dd>${esc(cyDrawn(m))}</dd>${m.previous ? `<dt>Before</dt><dd>${esc(cyWas(m))}</dd>` : ''}<dt>Lab</dt><dd>LifeLabs</dd></dl>
-      ${b ? `<div class="ins__r">${cyBar(b)}${cyRange(m)}${cySpark(m)}</div>` : m.note ? `<p class="ins__note">${esc(m.note)}</p>` : ''}
+      ${b ? `<div class="ins__r">${cyBar(b)}${cyRange(m)}${cySpark(m)}</div>` : `${(k => k ? `<div class="ins__r">${k}</div>` : '')(cySpark(m))}${m.note ? `<p class="ins__note">${esc(m.note)}</p>` : ''}`}
       ${o.about !== false && ab ? `<div class="ins__about"><span class="lbl">About this test</span><p>${esc(ab)}</p></div>` : ''}</div>`;
 }
 
